@@ -25,7 +25,7 @@
   h1{font-size:34px;line-height:1.15;letter-spacing:.01em;font-weight:700}
   h1 em{font-style:normal;color:var(--accent)}
   .lede{margin:14px 0 26px;color:var(--muted);font-size:15px}
-  .grid{display:grid;gap:10px}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
   a.ch{
     display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:inherit;
     background:var(--card);border:1px solid var(--line);border-radius:14px;
@@ -41,6 +41,7 @@
   .num small{display:block;font-family:-apple-system,sans-serif;font-size:9px;letter-spacing:.14em;
     color:var(--muted);text-transform:uppercase;margin-top:2px}
   .body{flex:1;min-width:0}
+  .body span{overflow-wrap:anywhere}
   .body b{display:block;font-size:16.5px;font-weight:650;letter-spacing:.01em}
   .body span{display:block;font-size:13px;color:var(--muted);margin-top:3px}
   .arrow{align-self:center;color:#c3b5a1;font-size:18px}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ee">
+<title>生理学 · 考点闪卡</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#home" id="brand">
+      <span class="logo">生</span>
+      <span class="brand-text">
+        <strong>生理学 · 考点闪卡</strong>
+        <small>《生理学讲义合集（书签版）》 · 381 页 · 12 章</small>
+      </span>
+    </a>
+    <nav class="tabs" id="tabs" aria-label="主导航">
+      <button data-view="home" class="active">概览</button>
+      <button data-view="points">考点</button>
+      <button data-view="cards">闪卡</button>
+      <button data-view="quiz">刷题</button>
+    </nav>
+  </div>
+  <div class="progressline" aria-hidden="true"><span id="globalbar"></span></div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>内容整理自《生理学讲义合集（书签版）》，仅用于个人复习。</span>
+    <span id="footstat"></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

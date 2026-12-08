@@ -1,0 +1,246 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="theme-color" content="#c4dbe0"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 64 64&#39;%3E%3Crect width=&#39;64&#39; height=&#39;64&#39; rx=&#39;12&#39; fill=&#39;%23ff672f&#39;/%3E%3Cpath d=&#39;M18 18h28v28H18z&#39; fill=&#39;none&#39; stroke=&#39;%2316161d&#39; stroke-width=&#39;4&#39;/%3E%3Cpath d=&#39;M24 27h16M24 35h12&#39; stroke=&#39;%2316161d&#39; stroke-width=&#39;4&#39;/%3E%3C/svg%3E"/>
+<title>马克思主义原理闪卡</title>
+<style>
+:root{
+  --p-mist:#c4dbe0;--p-mist-light:#ddedf0;--p-paper:#f7f3ea;--p-ink:#16161d;--p-coral:#ff672f;
+  --bg:var(--p-mist);--surface:var(--p-paper);--surface-2:var(--p-mist-light);--text:var(--p-ink);--muted:#3f4b53;--accent:var(--p-coral);--on-accent:var(--p-ink);
+  --line:rgba(22,22,29,.18);--shadow:0 24px 70px rgba(22,22,29,.12);--radius:20px;
+}
+body[data-theme="teal"]{--accent:#093753;--on-accent:#f7f3ea}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{min-height:100dvh;background:var(--bg);color:var(--text);font:16px/1.65 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}button{cursor:pointer;color:inherit}button:disabled{cursor:not-allowed;opacity:.42}
+a{color:inherit}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+[hidden]{display:none!important}.skip{position:fixed;left:16px;top:12px;z-index:30;transform:translateY(-160%);background:var(--surface);padding:8px 16px;border-radius:8px}.skip:focus{transform:translateY(0)}
+.app-shell{width:min(1440px,100%);margin:0 auto;display:grid;grid-template-columns:minmax(220px,25%) minmax(0,1fr);gap:clamp(32px,5vw,80px);padding:clamp(24px,4vw,64px)}
+.rail{align-self:start;position:sticky;top:40px;display:flex;flex-direction:column;gap:28px;min-width:0}
+.brand-kicker{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-size:clamp(48px,6vw,88px);font-weight:700;line-height:1.02;letter-spacing:-.06em;margin:8px 0 16px;text-wrap:balance}
+.subtitle{font-size:16px;line-height:1.7;max-width:28ch;color:var(--muted)}
+.progress-block{display:grid;gap:10px}.progress-copy{display:flex;align-items:end;justify-content:space-between;gap:16px}.progress-copy strong{font-size:32px;line-height:1}.progress-copy span{font-size:13px;color:var(--muted)}
+.progress-track{height:6px;background:rgba(247,243,234,.55);overflow:hidden;border-radius:6px}.progress-fill{height:100%;width:0;background:var(--accent);transform-origin:left;transition:width .24s ease-out}
+.filter-label{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--muted);margin-bottom:10px}.section-nav{display:flex;flex-direction:column;align-items:stretch;gap:2px}.section-btn{border:0;background:transparent;text-align:left;padding:10px 0;border-bottom:1px solid transparent;display:flex;justify-content:space-between;gap:12px;min-height:44px;transition:color .18s ease-out,transform .18s ease-out}.section-btn:hover{transform:translateX(4px);color:var(--accent)}.section-btn[aria-pressed="true"]{color:var(--accent);font-weight:700;border-bottom-color:var(--accent)}.section-btn small{color:var(--muted);font-weight:400}
+.rail-note{font-size:12px;line-height:1.7;color:var(--muted);max-width:34ch}
+.study{min-width:0;display:flex;flex-direction:column;gap:20px}.study-top{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px}.source-note{font-size:13px;color:var(--muted)}
+.top-actions{display:flex;align-items:center;gap:8px}.text-btn,.select-wrap{min-height:44px;border:1px solid var(--line);background:rgba(247,243,234,.34);border-radius:10px;padding:8px 14px;transition:background .18s ease-out,transform .18s ease-out}.text-btn:hover,.select-wrap:hover{background:var(--surface-2)}.text-btn:active{transform:scale(.97)}
+.select-wrap{display:flex;align-items:center;padding:0 8px 0 12px;gap:4px}.select-wrap select{border:0;background:transparent;color:var(--text);min-height:42px;cursor:pointer;outline-offset:5px;max-width:112px}
+.card-stage{position:relative;isolation:isolate}.stage-number{position:absolute;right:2%;top:-70px;z-index:-1;font:800 clamp(110px,18vw,240px)/1 "Arial Black","PingFang SC",sans-serif;letter-spacing:-.08em;color:transparent;-webkit-text-stroke:1px rgba(22,22,29,.18);user-select:none;pointer-events:none}
+.flashcard{position:relative;width:100%;height:clamp(390px,55dvh,560px);perspective:1400px;cursor:pointer;outline-offset:6px}.card-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .28s cubic-bezier(.22,1,.36,1)}.flashcard.is-flipped .card-inner{transform:rotateY(180deg)}
+.card-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--surface);border:1px solid rgba(22,22,29,.1);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(24px,5vw,64px);display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain}.card-back{transform:rotateY(180deg)}
+.card-meta{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:clamp(28px,5vh,56px);font-size:12px;letter-spacing:.08em;color:var(--muted)}.card-tag{border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}.mastered-flag{color:var(--accent);font-weight:700;letter-spacing:0}
+.question{margin:auto 0;font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-size:clamp(26px,3.2vw,46px);font-weight:700;line-height:1.45;letter-spacing:-.025em;max-width:26ch;text-wrap:balance}
+.flip-hint{display:flex;justify-content:space-between;gap:16px;margin-top:32px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.back-question{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.answer{display:grid;gap:12px;margin:auto 0;font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-size:clamp(19px,2vw,27px);line-height:1.65;max-width:36ch}.answer-line{position:relative;padding-left:20px}.answer-line::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:2px;background:var(--accent)}
+.answer-footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.controls{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px}.control-btn{min-height:52px;border:1px solid var(--line);border-radius:12px;background:transparent;padding:12px 18px;display:flex;align-items:center;justify-content:center;gap:10px;transition:background .18s ease-out,transform .18s ease-out}.control-btn:hover:not(:disabled){background:var(--surface-2)}.control-btn:active:not(:disabled){transform:scale(.98)}.control-btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent);min-width:150px;font-weight:700}.control-btn.primary:hover:not(:disabled){background:var(--accent);filter:brightness(.96)}.control-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}.next-btn{justify-self:end}.prev-btn{justify-self:start}
+.rating-row{display:flex;align-items:center;justify-content:center;gap:12px;min-height:48px}.rating-label{font-size:13px;color:var(--muted);margin-right:4px}.rate-btn{min-height:44px;border:0;border-bottom:2px solid transparent;background:transparent;padding:8px 12px;transition:color .18s ease-out,border-color .18s ease-out}.rate-btn:hover:not(:disabled){color:var(--accent)}.rate-btn.active{color:var(--accent);border-bottom-color:var(--accent);font-weight:700}
+.study-foot{display:flex;justify-content:space-between;gap:20px;font-size:12px;color:var(--muted);line-height:1.7}.shortcuts{text-align:right}
+.empty-state{background:var(--surface);border-radius:var(--radius);padding:64px 28px;text-align:center;box-shadow:var(--shadow)}.empty-state h2{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-size:30px;margin-bottom:12px}.empty-state p{color:var(--muted);margin-bottom:24px}
+.drawer-backdrop{position:fixed;inset:0;z-index:20;background:rgba(22,22,29,.42)}.drawer{position:fixed;z-index:21;right:0;top:0;height:100dvh;width:min(560px,100%);background:var(--surface);box-shadow:-20px 0 60px rgba(22,22,29,.18);padding:24px clamp(20px,4vw,40px);display:flex;flex-direction:column;transform:translateX(0);transition:transform .24s ease-out}.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--line)}.drawer-head h2{font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;font-size:30px}.close-btn{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:transparent;font-size:24px;line-height:1}.drawer-tools{padding:18px 0}.search{width:100%;min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--text);padding:10px 14px}.drawer-list{overflow-y:auto;display:grid;gap:0;padding-bottom:32px}.directory-item{display:grid;grid-template-columns:36px 1fr auto;align-items:start;gap:12px;width:100%;min-height:56px;padding:14px 0;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;transition:color .18s ease-out,transform .18s ease-out}.directory-item:hover{color:var(--accent);transform:translateX(-4px)}.directory-item .num{font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px;padding-top:3px}.directory-item .dir-q{line-height:1.5}.directory-item .dir-state{font-size:12px;color:var(--accent);padding-top:3px}.directory-empty{padding:32px 0;color:var(--muted);text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;z-index:25;transform:translate(-50%,16px);opacity:0;pointer-events:none;background:var(--text);color:var(--surface);border-radius:10px;padding:10px 18px;transition:transform .2s ease-out,opacity .2s ease-out;font-size:14px}.toast.show{transform:translate(-50%,0);opacity:1}
+@media(max-width:900px){.app-shell{grid-template-columns:1fr;gap:24px;padding:20px}.rail{position:static;display:grid;grid-template-columns:1fr auto;gap:16px 24px}.brand-block{grid-column:1/-1}.subtitle{max-width:42ch}h1{font-size:52px;margin-bottom:8px}.progress-block{grid-column:1/-1}.section-nav{flex-direction:row;overflow-x:auto;gap:18px;padding-bottom:4px}.section-btn{white-space:nowrap;border-bottom:2px solid transparent;padding:8px 0}.section-btn:hover{transform:none}.rail-filter{grid-column:1/-1}.rail-note{display:none}.stage-number{top:-36px}.flashcard{height:clamp(390px,54dvh,540px)}.study-top{align-items:flex-start}.source-note{max-width:32ch}.card-face{padding:28px}.question{font-size:clamp(25px,5vw,38px)}.answer{font-size:clamp(19px,3.5vw,25px)}}
+@media(max-width:560px){.app-shell{padding:16px 14px 24px;gap:16px}.brand-kicker{font-size:11px}h1{font-size:44px}.subtitle{font-size:14px}.study{gap:12px}.study-top{flex-wrap:wrap;gap:10px}.source-note{max-width:100%;font-size:12px}.top-actions{width:100%;justify-content:space-between}.flashcard{height:clamp(390px,52dvh,500px)}.card-face{padding:22px;border-radius:16px}.card-meta{margin-bottom:24px}.question{font-size:25px;line-height:1.5}.answer{font-size:19px;line-height:1.65}.back-question{margin-bottom:16px;padding-bottom:12px}.flip-hint{margin-top:22px}.controls{gap:8px}.control-btn{padding:10px 12px;min-height:48px}.control-btn.primary{min-width:118px}.control-btn .control-word{display:none}.rating-row{gap:4px}.rating-label{display:none}.study-foot{flex-direction:column;gap:4px}.shortcuts{text-align:left}.stage-number{font-size:100px;top:-24px}.drawer{padding:18px}.directory-item{grid-template-columns:28px 1fr auto;gap:8px}}
+@media(min-width:901px) and (max-height:850px){.rail{gap:16px;top:24px}.rail h1{font-size:56px}.rail .subtitle{font-size:14px}.section-btn{padding:6px 0;min-height:38px}.rail-note{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.flashcard.is-flipped .card-inner{transform:none}.flashcard.is-flipped .card-front{display:none}.flashcard:not(.is-flipped) .card-back{display:none}.flashcard.is-flipped .card-back{transform:none}}
+</style>
+<script src="https://www.kimi.com/sdk-seed.js" defer="" data-kimi-disable-watermark="false" data-kimi-analytics="true" data-kimi-website-id="1a19c615-dc62-8c15-8000-0000479ec3c6" data-kimi-website-env="published"></script></head>
+<body>
+<a class="skip" href="#study">跳到闪卡</a>
+<main class="app-shell">
+  <aside class="rail" aria-label="卡组信息与筛选">
+    <div class="brand-block">
+      <div class="brand-kicker" id="subject"></div>
+      <h1 id="deck-title"></h1>
+      <p class="subtitle" id="deck-subtitle"></p>
+    </div>
+    <div class="progress-block" aria-label="学习进度">
+      <div class="progress-copy"><strong id="progress-percent">0%</strong><span id="progress-text"></span></div>
+      <div class="progress-track" role="progressbar" aria-label="已掌握进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+    <div class="rail-filter">
+      <div class="filter-label">按章节复习</div>
+      <nav class="section-nav" id="section-nav" aria-label="章节筛选"></nav>
+    </div>
+    <p class="rail-note">先回忆，再翻面。把“好像记得”变成真正能够复述。</p>
+  </aside>
+
+  <section class="study" id="study" aria-label="闪卡学习区">
+    <div class="study-top">
+      <div class="source-note" id="source-note"></div>
+      <div class="top-actions">
+        <label class="select-wrap"><span class="filter-label" style="margin:0">状态</span><select id="status-filter" aria-label="按掌握状态筛选"><option value="all">全部卡片</option><option value="unknown">未掌握</option><option value="known">已掌握</option></select></label>
+        <button class="text-btn" id="shuffle-btn" type="button">随机排序</button>
+        <button class="text-btn" id="directory-btn" type="button" aria-haspopup="dialog">卡片目录</button>
+      </div>
+    </div>
+
+    <div id="study-content">
+      <div class="card-stage">
+        <div class="stage-number" id="stage-number" aria-hidden="true">01</div>
+        <div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="翻开答案" aria-pressed="false">
+          <div class="card-inner">
+            <article class="card-face card-front">
+              <div class="card-meta"><span id="front-section"></span><span class="card-tag" id="front-tag"></span></div>
+              <h2 class="question" id="question"></h2>
+              <div class="flip-hint"><span>先在心中作答</span><span id="front-position"></span></div>
+            </article>
+            <article class="card-face card-back">
+              <div class="card-meta"><span>参考答案</span><span class="mastered-flag" id="mastered-flag"></span></div>
+              <div class="back-question" id="back-question"></div>
+              <div class="answer" id="answer"></div>
+              <div class="answer-footer">点击卡片返回问题 · 对照答案检查遗漏</div>
+            </article>
+          </div>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="control-btn prev-btn" id="prev-btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg><span class="control-word">上一张</span></button>
+        <button class="control-btn primary" id="flip-btn" type="button">查看答案</button>
+        <button class="control-btn next-btn" id="next-btn" type="button"><span class="control-word">下一张</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></button>
+      </div>
+      <div class="rating-row" aria-label="掌握程度">
+        <span class="rating-label">这张记得怎么样？</span>
+        <button class="rate-btn" id="unknown-btn" type="button">还不熟</button>
+        <button class="rate-btn" id="known-btn" type="button">已掌握</button>
+        <button class="rate-btn" id="reset-btn" type="button" title="清空本卡组学习进度">重置进度</button>
+      </div>
+    </div>
+
+    <div class="empty-state" id="empty-state" hidden="">
+      <h2>这个筛选里暂时没有卡片</h2>
+      <p>换一个章节或掌握状态，继续复习。</p>
+      <button class="control-btn primary" id="show-all-btn" type="button">显示全部卡片</button>
+    </div>
+    <footer class="study-foot"><span id="deck-count"></span><span class="shortcuts">空格翻面 · ← → 切换 · 进度仅保存在当前浏览器</span></footer>
+  </section>
+</main>
+
+<div class="drawer-backdrop" id="drawer-backdrop" hidden=""></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden="">
+  <div class="drawer-head"><h2 id="drawer-title">卡片目录</h2><button class="close-btn" id="close-drawer-btn" type="button" aria-label="关闭目录">×</button></div>
+  <div class="drawer-tools"><input class="search" id="search-input" type="search" placeholder="搜索问题或答案" aria-label="搜索卡片"/></div>
+  <div class="drawer-list" id="drawer-list"></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./data.js"></script>
+<script>
+(() => {
+  const deck = window.DECK;
+  if (!deck || !Array.isArray(deck.cards)) throw new Error("卡组数据未加载");
+  const storageKey = `flashcards:${deck.id}:v1`;
+  const sections = [...new Set(deck.cards.map(c => c.s))];
+  const defaultState = {known:[],order:deck.cards.map((_,i)=>i),current:0,section:"全部",status:"all"};
+  let state = {...defaultState};
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey));
+    if (saved && Array.isArray(saved.known) && Array.isArray(saved.order)) {
+      const valid = new Set(deck.cards.map((_,i)=>i));
+      const order = saved.order.filter(i=>valid.has(i));
+      deck.cards.forEach((_,i)=>{if(!order.includes(i))order.push(i)});
+      state = {...defaultState,...saved,order,known:saved.known.filter(i=>valid.has(i))};
+      if(!sections.includes(state.section) && state.section!=="全部") state.section="全部";
+      if(!["all","known","unknown"].includes(state.status)) state.status="all";
+      if(!valid.has(state.current)) state.current=0;
+    }
+  } catch(e) { console.warn("学习进度读取失败，已使用新进度"); }
+  let flipped=false, drawerOpen=false, toastTimer;
+  const $ = id => document.getElementById(id);
+  const knownSet = () => new Set(state.known);
+  const save = () => {try{localStorage.setItem(storageKey,JSON.stringify(state))}catch(e){/* 浏览器禁用存储时仍可使用 */}};
+  const visibleCards = () => {const known=knownSet();return state.order.filter(i=>(state.section==="全部"||deck.cards[i].s===state.section)&&(state.status==="all"||(state.status==="known")===known.has(i)))};
+  const currentPosition = list => Math.max(0,list.indexOf(state.current));
+  const toast = message => {clearTimeout(toastTimer);$("toast").textContent=message;$("toast").classList.add("show");toastTimer=setTimeout(()=>$("toast").classList.remove("show"),1800)};
+  const shuffle = arr => {for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr};
+
+  document.body.dataset.theme=deck.theme||"coral";
+  document.title=`${deck.title}｜${deck.subject}闪卡`;
+  $("subject").textContent=deck.subject;
+  $("deck-title").textContent=deck.title;
+  $("deck-subtitle").textContent=deck.subtitle;
+  $("source-note").textContent=deck.source;
+  $("deck-count").textContent=`共 ${deck.cards.length} 张 · ${sections.length} 个知识板块 · 问答化整理`;
+  $("status-filter").value=state.status;
+
+  function buildSectionNav(){
+    const nav=$("section-nav");nav.replaceChildren();
+    ["全部",...sections].forEach(name=>{
+      const btn=document.createElement("button");btn.type="button";btn.className="section-btn";btn.dataset.section=name;btn.setAttribute("aria-pressed",String(state.section===name));
+      const label=document.createElement("span");label.textContent=name;
+      const count=document.createElement("small");count.textContent=name==="全部"?deck.cards.length:deck.cards.filter(c=>c.s===name).length;
+      btn.append(label,count);btn.addEventListener("click",()=>{state.section=name;const list=visibleCards();if(list.length&&!list.includes(state.current))state.current=list[0];flipped=false;save();render()});nav.append(btn);
+    });
+  }
+
+  function render(){
+    buildSectionNav();
+    const list=visibleCards();
+    if(list.length&&!list.includes(state.current))state.current=list[0];
+    const hasCards=list.length>0;
+    $("study-content").hidden=!hasCards;$("empty-state").hidden=hasCards;
+    $("status-filter").value=state.status;
+    const percent=Math.round(state.known.length/deck.cards.length*100);
+    $("progress-percent").textContent=`${percent}%`;$("progress-text").textContent=`已掌握 ${state.known.length} / ${deck.cards.length}`;
+    $("progress-fill").style.width=`${percent}%`;$("progress-bar").setAttribute("aria-valuenow",percent);
+    if(!hasCards){save();renderDirectory();return}
+    const card=deck.cards[state.current],pos=currentPosition(list),known=knownSet().has(state.current);
+    $("front-section").textContent=card.s;$("front-tag").textContent=card.t;
+    $("question").textContent=card.q;$("back-question").textContent=card.q;
+    $("answer").replaceChildren(...card.a.split("\n").map(line=>{const p=document.createElement("div");p.className="answer-line";p.textContent=line;return p}));
+    $("front-position").textContent=`${pos+1} / ${list.length}`;$("stage-number").textContent=String(state.current+1).padStart(2,"0");
+    $("mastered-flag").textContent=known?"✓ 已掌握":"";
+    $("flashcard").classList.toggle("is-flipped",flipped);$("flashcard").setAttribute("aria-pressed",String(flipped));$("flashcard").setAttribute("aria-label",flipped?"返回答题面":"翻开答案");
+    $("flip-btn").textContent=flipped?"返回问题":"查看答案";
+    $("prev-btn").disabled=list.length<2;$("next-btn").disabled=list.length<2;
+    $("known-btn").classList.toggle("active",known);$("unknown-btn").classList.toggle("active",!known);
+    $("known-btn").setAttribute("aria-pressed",String(known));$("unknown-btn").setAttribute("aria-pressed",String(!known));
+    save();renderDirectory();
+  }
+
+  function flip(){flipped=!flipped;render()}
+  function move(step){const list=visibleCards();if(list.length<2)return;const pos=currentPosition(list);state.current=list[(pos+step+list.length)%list.length];flipped=false;render()}
+  function mark(known){const i=state.current,set=knownSet();if(known)set.add(i);else set.delete(i);state.known=[...set].sort((a,b)=>a-b);render();toast(known?"已标记为掌握":"已放回未掌握")}
+
+  function renderDirectory(){
+    const query=$("search-input").value.trim().toLowerCase(),known=knownSet();
+    const indexes=visibleCards().filter(i=>!query||`${deck.cards[i].q} ${deck.cards[i].a}`.toLowerCase().includes(query));
+    const list=$("drawer-list");list.replaceChildren();
+    if(!indexes.length){const empty=document.createElement("div");empty.className="directory-empty";empty.textContent="没有匹配的卡片";list.append(empty);return}
+    indexes.forEach(i=>{const btn=document.createElement("button");btn.type="button";btn.className="directory-item";
+      const num=document.createElement("span");num.className="num";num.textContent=String(i+1).padStart(2,"0");
+      const q=document.createElement("span");q.className="dir-q";q.textContent=deck.cards[i].q;
+      const status=document.createElement("span");status.className="dir-state";status.textContent=known.has(i)?"已掌握":"";
+      btn.append(num,q,status);btn.addEventListener("click",()=>{state.current=i;flipped=false;closeDrawer();render()});list.append(btn);
+    });
+  }
+  function openDrawer(){drawerOpen=true;$("drawer").hidden=false;$("drawer-backdrop").hidden=false;document.body.style.overflow="hidden";renderDirectory();$("close-drawer-btn").focus()}
+  function closeDrawer(){if(!drawerOpen)return;drawerOpen=false;$("drawer").hidden=true;$("drawer-backdrop").hidden=true;document.body.style.overflow="";$("directory-btn").focus()}
+
+  $("flashcard").addEventListener("click",flip);
+  $("flashcard").addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip()}});
+  $("flip-btn").addEventListener("click",flip);$("prev-btn").addEventListener("click",()=>move(-1));$("next-btn").addEventListener("click",()=>move(1));
+  $("known-btn").addEventListener("click",()=>mark(true));$("unknown-btn").addEventListener("click",()=>mark(false));
+  $("shuffle-btn").addEventListener("click",()=>{state.order=shuffle([...state.order]);const list=visibleCards();if(list.length)state.current=list[0];flipped=false;save();render();toast("已随机排序")});
+  $("status-filter").addEventListener("change",e=>{state.status=e.target.value;const list=visibleCards();if(list.length&&!list.includes(state.current))state.current=list[0];flipped=false;save();render()});
+  $("reset-btn").addEventListener("click",()=>{if(window.confirm("确定清空本卡组的掌握标记与排序吗？")){const order=deck.cards.map((_,i)=>i);state={...defaultState,order};flipped=false;save();render();toast("学习进度已重置")}});
+  $("show-all-btn").addEventListener("click",()=>{state.section="全部";state.status="all";state.current=0;flipped=false;save();render()});
+  $("directory-btn").addEventListener("click",openDrawer);$("close-drawer-btn").addEventListener("click",closeDrawer);$("drawer-backdrop").addEventListener("click",closeDrawer);
+  $("search-input").addEventListener("input",renderDirectory);
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Escape"&&drawerOpen){closeDrawer();return}
+    if(drawerOpen)return;
+    const tag=e.target.tagName;if(["INPUT","SELECT","TEXTAREA","BUTTON"].includes(tag))return;
+    if(e.key===" "){e.preventDefault();flip()}else if(e.key==="ArrowLeft"){e.preventDefault();move(-1)}else if(e.key==="ArrowRight"){e.preventDefault();move(1)}
+  });
+  render();
+})();
+</script>
+
+
+</body></html>

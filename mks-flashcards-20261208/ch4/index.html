@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#DBD8D1"/>
+  <link rel="icon" href="data:,"/>
+  <title>资本主义的本质及规律｜互动闪卡</title>
+  <style>
+    :root {
+      /* primitive → semantic → component */
+      --p-ink: oklch(0.145 0 0);
+      --p-paper: oklch(0.985 0 0);
+      --p-line: oklch(0.92 0 0);
+      --p-stage: oklch(0.875 0.005 80);
+      --p-muted: oklch(0.42 0 0);
+      --p-dark-muted: oklch(0.82 0 0);
+      --text: var(--p-ink);
+      --text-muted: var(--p-muted);
+      --surface: var(--p-paper);
+      --stage: var(--p-stage);
+      --line: var(--p-line);
+      --card-front-bg: var(--p-paper);
+      --card-front-text: var(--p-ink);
+      --card-back-bg: var(--p-ink);
+      --card-back-text: var(--p-paper);
+      --button-bg: var(--p-paper);
+      --button-text: var(--p-ink);
+      --ease-card: cubic-bezier(.22,.75,.25,1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-width: 320px;
+      min-height: 100dvh;
+      color: var(--text);
+      background: var(--stage);
+      font: 16px/1.65 "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--p-ink); outline-offset: 4px; }
+    button:disabled { cursor: not-allowed; opacity: .45; }
+    .topbar {
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 16px clamp(20px, 3vw, 48px);
+      border-bottom: 1px solid color-mix(in oklch, var(--p-ink) 14%, transparent);
+    }
+    .brand { color: inherit; text-decoration: none; display: inline-flex; align-items: baseline; gap: 12px; }
+    .brand h1 { font-size: clamp(17px, 2vw, 22px); line-height: 1.25; letter-spacing: -.02em; font-weight: 650; }
+    .brand span { color: var(--text-muted); font-size: 13px; white-space: nowrap; }
+    .local-note { color: var(--text-muted); font-size: 12px; text-align: right; }
+    .study-layout {
+      width: min(1600px, 100%);
+      margin: 0 auto;
+      padding: clamp(20px, 3vw, 48px);
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr) 152px;
+      grid-template-areas: "nav study stats";
+      gap: clamp(24px, 3vw, 48px);
+      align-items: start;
+    }
+    .chapter-nav { grid-area: nav; display: flex; flex-direction: column; }
+    .chapter-button {
+      min-height: 56px;
+      display: grid;
+      grid-template-columns: 26px 1fr auto;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 0;
+      border: 0;
+      border-bottom: 1px solid color-mix(in oklch, var(--p-ink) 14%, transparent);
+      background: transparent;
+      text-align: left;
+      transition: opacity 160ms ease-out, transform 160ms ease-out;
+    }
+    .chapter-button:first-child { border-top: 1px solid color-mix(in oklch, var(--p-ink) 14%, transparent); }
+    .chapter-button:hover { transform: translateX(3px); }
+    .chapter-button[aria-pressed="false"] { opacity: .48; }
+    .chapter-button[aria-pressed="true"] { opacity: 1; font-weight: 650; }
+    .chapter-index, .chapter-count { font-size: 12px; font-variant-numeric: tabular-nums; }
+    .chapter-name { font-size: 14px; line-height: 1.45; }
+    .study-area { grid-area: study; min-width: 0; }
+    .deck-meta { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; min-height: 28px; }
+    .topic { font-size: 13px; font-weight: 600; letter-spacing: .04em; }
+    .importance { color: var(--text-muted); font-size: 12px; letter-spacing: .12em; white-space: nowrap; }
+    .card-stage { perspective: 1400px; }
+    .flashcard {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: clamp(350px, 53dvh, 560px);
+      padding: 0;
+      border: 0;
+      border-radius: 16px;
+      background: transparent;
+      text-align: left;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: pan-y;
+    }
+    .card-inner {
+      position: absolute;
+      inset: 0;
+      display: block;
+      transform-style: preserve-3d;
+      transition: transform 240ms var(--ease-card);
+    }
+    .flashcard.is-flipped .card-inner { transform: rotateY(180deg); }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      padding: clamp(24px, 4vw, 56px);
+      border-radius: 16px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .card-front { background: var(--card-front-bg); color: var(--card-front-text); border: 1px solid var(--line); }
+    .card-back { background: var(--card-back-bg); color: var(--card-back-text); transform: rotateY(180deg); }
+    .face-label { display: block; font-size: 12px; font-weight: 650; letter-spacing: .18em; margin-bottom: clamp(20px, 4dvh, 44px); }
+    .question { display: block; max-width: 28ch; font-size: clamp(24px, 3.2vw, 42px); line-height: 1.42; letter-spacing: -.025em; font-weight: 600; text-wrap: balance; }
+    .answer { display: block; max-width: 68ch; white-space: pre-line; font-size: clamp(16px, 1.45vw, 20px); line-height: 1.75; font-weight: 400; }
+    .face-hint { display: block; margin-top: auto; padding-top: 24px; color: var(--text-muted); font-size: 12px; }
+    .card-back .face-hint { color: var(--p-dark-muted); }
+    .source { display: block; margin-top: 28px; padding-top: 16px; border-top: 1px solid color-mix(in oklch, var(--p-paper) 20%, transparent); color: var(--p-dark-muted); font-size: 12px; }
+    .deck-status { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 20px; margin: 16px 0 20px; }
+    .counter { font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .segments { display: flex; align-items: center; gap: 1px; height: 12px; }
+    .segment { flex: 1 1 0; min-width: 0; height: 3px; background: color-mix(in oklch, var(--p-ink) 15%, transparent); transition: transform 160ms ease-out, background-color 160ms ease-out; }
+    .segment.is-review { background: color-mix(in oklch, var(--p-ink) 40%, transparent); }
+    .segment.is-known { background: var(--p-ink); }
+    .segment.is-current { transform: scaleY(2.4); }
+    .controls { display: grid; grid-template-columns: 1fr 1.35fr 1fr; gap: 8px; }
+    .review-controls { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border: 1px solid color-mix(in oklch, var(--p-ink) 20%, transparent);
+      border-radius: 999px;
+      background: var(--button-bg);
+      color: var(--button-text);
+      font-size: 14px;
+      transition: transform 150ms ease-out, background-color 150ms ease-out, color 150ms ease-out;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button:active { transform: translateY(0); }
+    .button-primary { background: var(--p-ink); color: var(--p-paper); border-color: var(--p-ink); }
+    .button[aria-pressed="true"] { background: var(--p-ink); color: var(--p-paper); }
+    .button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+    .keyboard-hint { margin-top: 14px; color: var(--text-muted); font-size: 12px; text-align: center; }
+    kbd { font: inherit; font-variant-numeric: tabular-nums; }
+    .progress-panel { grid-area: stats; border-top: 1px solid color-mix(in oklch, var(--p-ink) 20%, transparent); }
+    .stat { padding: 16px 0; border-bottom: 1px solid color-mix(in oklch, var(--p-ink) 14%, transparent); }
+    .stat-label { display: block; color: var(--text-muted); font-size: 12px; margin-bottom: 4px; }
+    .stat-value { display: block; font-size: 32px; line-height: 1.15; font-weight: 500; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+    .stat-value small { font-size: 13px; letter-spacing: 0; font-weight: 400; }
+    .reset-button { width: 100%; margin-top: 16px; background: transparent; }
+    @media (max-width: 1050px) {
+      .study-layout { grid-template-columns: 148px minmax(0, 1fr); grid-template-areas: "nav study" "stats stats"; }
+      .progress-panel { display: grid; grid-template-columns: repeat(3, 1fr) auto; align-items: stretch; gap: 24px; }
+      .stat { border-bottom: 0; }
+      .reset-button { align-self: center; width: auto; margin: 0; }
+    }
+    @media (max-width: 700px) {
+      .topbar { min-height: 68px; padding: 14px 16px; }
+      .brand { display: block; }
+      .brand h1 { font-size: 17px; }
+      .brand span { display: block; margin-top: 2px; }
+      .local-note { max-width: 112px; line-height: 1.45; }
+      .study-layout { padding: 16px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "nav" "study" "stats"; gap: 20px; }
+      .chapter-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .chapter-button, .chapter-button:first-child { min-height: 52px; display: flex; justify-content: center; padding: 8px 4px; border-top: 1px solid color-mix(in oklch, var(--p-ink) 14%, transparent); text-align: center; }
+      .chapter-button:hover { transform: none; }
+      .chapter-index, .chapter-count { display: none; }
+      .chapter-name { font-size: 12px; }
+      .deck-meta { margin-bottom: 8px; }
+      .flashcard { height: clamp(340px, 51dvh, 480px); }
+      .card-face { padding: 24px; border-radius: 12px; }
+      .question { font-size: clamp(23px, 7vw, 30px); }
+      .answer { font-size: 16px; line-height: 1.72; }
+      .face-label { margin-bottom: 20px; }
+      .deck-status { gap: 12px; margin: 12px 0 16px; }
+      .controls, .review-controls { gap: 6px; }
+      .button { min-height: 46px; padding: 9px 10px; font-size: 13px; }
+      .button svg { display: none; }
+      .keyboard-hint { display: none; }
+      .progress-panel { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+      .stat { padding: 12px 0; }
+      .stat-value { font-size: 26px; }
+      .reset-button { grid-column: 1 / -1; width: 100%; min-height: 44px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+    }
+  </style>
+<script src="https://www.kimi.com/sdk-seed.js" defer="" data-kimi-disable-watermark="false" data-kimi-analytics="true" data-kimi-website-id="1a196db3-fdf2-8a54-8000-00005b2ec080" data-kimi-website-env="published"></script></head>
+<body>
+  <header class="topbar">
+    <a aria-label="回到闪卡顶部" class="brand" href="#top">
+      <h1>资本主义的本质及规律</h1>
+      <span>第四章 · 全章详解闪卡</span>
+    </a>
+    <p class="local-note">学习进度仅保存在当前浏览器</p>
+  </header>
+
+  <main class="study-layout" id="top">
+    <nav class="chapter-nav" aria-label="按章节筛选">
+      <button class="chapter-button" type="button" data-filter="all" aria-pressed="true">
+        <span class="chapter-index">00</span><span class="chapter-name">全章</span><span class="chapter-count" data-count="all"></span>
+      </button>
+      <button class="chapter-button" type="button" data-filter="1" aria-pressed="false">
+        <span class="chapter-index">01</span><span class="chapter-name">商品经济<br/>和价值规律</span><span class="chapter-count" data-count="1"></span>
+      </button>
+      <button class="chapter-button" type="button" data-filter="2" aria-pressed="false">
+        <span class="chapter-index">02</span><span class="chapter-name">资本主义<br/>经济制度</span><span class="chapter-count" data-count="2"></span>
+      </button>
+      <button class="chapter-button" type="button" data-filter="3" aria-pressed="false">
+        <span class="chapter-index">03</span><span class="chapter-name">资本主义<br/>上层建筑</span><span class="chapter-count" data-count="3"></span>
+      </button>
+    </nav>
+
+    <section class="study-area" aria-label="闪卡学习区">
+      <div class="deck-meta">
+        <span class="topic" id="topic"></span>
+        <span class="importance" id="importance" aria-label="重要度"></span>
+      </div>
+
+      <div class="card-stage" id="cardStage">
+        <button class="flashcard" id="flashcard" type="button" aria-pressed="false" aria-label="显示答案">
+          <span class="card-inner">
+            <span class="card-face card-front" id="cardFront">
+              <span class="face-label">问题</span>
+              <span class="question" id="question"></span>
+              <span class="face-hint">点击卡片或按空格显示答案</span>
+            </span>
+            <span class="card-face card-back" id="cardBack" aria-hidden="true">
+              <span class="face-label">答案</span>
+              <span class="answer" id="answer"></span>
+              <span class="source" id="source"></span>
+              <span class="face-hint">点击卡片或按空格返回问题</span>
+            </span>
+          </span>
+        </button>
+      </div>
+
+      <div class="deck-status">
+        <span class="counter" id="counter"></span>
+        <div class="segments" id="segments" role="progressbar" aria-label="当前范围已掌握进度"></div>
+      </div>
+
+      <div class="controls">
+        <button class="button" id="prevButton" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"></path></svg>上一张
+        </button>
+        <button class="button button-primary" id="flipButton" type="button">显示答案</button>
+        <button class="button" id="nextButton" type="button">
+          下一张<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg>
+        </button>
+      </div>
+      <div class="review-controls">
+        <button class="button" id="randomButton" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"></path></svg>随机抽卡
+        </button>
+        <button class="button" id="reviewButton" type="button" aria-pressed="false">还需复习</button>
+        <button class="button" id="knownButton" type="button" aria-pressed="false">已掌握</button>
+      </div>
+      <p class="keyboard-hint"><kbd>←</kbd> <kbd>→</kbd> 切换　<kbd>空格</kbd> 翻面　<kbd>S</kbd> 随机　<kbd>1</kbd> 复习　<kbd>2</kbd> 掌握</p>
+    </section>
+
+    <aside class="progress-panel" aria-label="学习进度">
+      <div class="stat"><span class="stat-label">已掌握</span><span class="stat-value" id="knownCount">0 <small>/ 140</small></span></div>
+      <div class="stat"><span class="stat-label">还需复习</span><span class="stat-value" id="reviewCount">0 <small>张</small></span></div>
+      <div class="stat"><span class="stat-label">当前范围</span><span class="stat-value" id="rangeCount">140 <small>张</small></span></div>
+      <button class="button reset-button" id="resetButton" type="button">重置进度</button>
+    </aside>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+
+
+</body></html>

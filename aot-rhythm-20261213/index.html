@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#05070f" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="進撃RHYTHM" />
+  <title>進撃 RHYTHM · 进击的音游</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- ── library ─────────────────────────────────────────── -->
+    <section id="screen-library" class="screen active">
+      <header class="top">
+        <div class="brand">
+          <h1>進撃 <span>RHYTHM</span></h1>
+          <p>导入音频 · 自动生成 Phigros 风格谱面 · 立刻开玩</p>
+        </div>
+        <div class="top-actions">
+          <button id="btn-settings" class="ghost" type="button">设置</button>
+          <button id="btn-import" class="primary" type="button">导入歌曲</button>
+        </div>
+      </header>
+      <div class="toolbar">
+        <span id="lib-hint" class="hint">先玩内置试玩曲，或点任意曲目导入你本地的音频文件。</span>
+        <span id="lib-stats" class="hint mono"></span>
+      </div>
+      <main id="grid" class="grid"></main>
+      <footer class="foot">
+        <span>音频只在你的浏览器里分析，不上传任何文件。</span>
+        <span class="mono">v0.1 · canvas 2d · web audio</span>
+      </footer>
+    </section>
+
+    <!-- ── play ────────────────────────────────────────────── -->
+    <section id="screen-play" class="screen">
+      <canvas id="game"></canvas>
+      <button id="btn-pause" class="pause-btn" type="button" aria-label="暂停">❚❚</button>
+      <div id="countdown" class="countdown"></div>
+      <div id="pause-overlay" class="overlay hidden">
+        <div class="panel narrow">
+          <h2>已暂停</h2>
+          <p class="muted" id="pause-song"></p>
+          <label class="field">
+            <span>判定延迟 <b id="pause-offset-v">0 ms</b></span>
+            <input type="range" id="pause-offset" min="-200" max="200" step="5" />
+          </label>
+          <label class="check">
+            <input type="checkbox" id="pause-auto" />
+            <span>AUTO 演示</span>
+          </label>
+          <div class="row">
+            <button id="btn-resume" class="primary" type="button">继续</button>
+            <button id="btn-restart" class="ghost" type="button">重来</button>
+            <button id="btn-quit" class="ghost" type="button">退出</button>
+          </div>
+        </div>
+      </div>
+      <div id="rotate-hint" class="rotate-hint">
+        <span>请横屏游玩</span>
+        <button id="btn-rotate-back" class="ghost" type="button">返回曲库</button>
+      </div>
+    </section>
+
+    <!-- ── result ──────────────────────────────────────────── -->
+    <section id="screen-result" class="screen">
+      <div class="result-wrap">
+        <div class="rank" id="res-rank">φ</div>
+        <div class="result-head">
+          <h2 id="res-title">—</h2>
+          <p class="muted" id="res-sub">—</p>
+        </div>
+        <div class="score" id="res-score">0000000</div>
+        <div class="badges">
+          <span id="res-diff" class="badge">IN Lv.13</span>
+          <span id="res-fc" class="badge gold hidden">FULL COMBO</span>
+          <span id="res-best" class="badge hidden">NEW RECORD</span>
+        </div>
+        <div class="stat-grid">
+          <div><label>PERFECT</label><b id="res-perfect">0</b></div>
+          <div><label>GOOD</label><b id="res-good">0</b></div>
+          <div><label>BAD</label><b id="res-bad">0</b></div>
+          <div><label>MISS</label><b id="res-miss">0</b></div>
+          <div><label>MAX COMBO</label><b id="res-combo">0</b></div>
+          <div><label>ACCURACY</label><b id="res-acc">0%</b></div>
+        </div>
+        <div class="row">
+          <button id="btn-again" class="primary" type="button">再来一次</button>
+          <button id="btn-back" class="ghost" type="button">返回曲库</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ── overlays ──────────────────────────────────────────── -->
+  <div id="modal" class="overlay hidden">
+    <div class="panel" id="modal-panel"></div>
+  </div>
+
+  <div id="loading" class="overlay hidden">
+    <div class="panel narrow center">
+      <div class="spinner"></div>
+      <h2 id="loading-title">分析音频…</h2>
+      <p class="muted" id="loading-sub">正在听节拍、鼓点和段落</p>
+    </div>
+  </div>
+
+  <div id="safe-probe" aria-hidden="true"></div>
+  <input type="file" id="file-input" accept="audio/*,.mp3,.flac,.wav,.ogg,.m4a,.aac" hidden />
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

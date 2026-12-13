@@ -195,18 +195,7 @@ function renderLibrary() {
 }
 
 // ── audio + analysis ──────────────────────────────────────────
-const pendingAudio = new Map();
-
-function getAudioBuffer(song) {
-  const cached = audioCache.get(song.id);
-  if (cached) return Promise.resolve(cached);
-  if (pendingAudio.has(song.id)) return pendingAudio.get(song.id);
-  const p = loadAudioBuffer(song).finally(() => pendingAudio.delete(song.id));
-  pendingAudio.set(song.id, p);
-  return p;
-}
-
-async function loadAudioBuffer(song) {
+async function getAudioBuffer(song) {
   const cached = audioCache.get(song.id);
   if (cached) return cached;
 
@@ -260,23 +249,6 @@ function analyzeBuffer(buffer, song, salt = 0) {
 
 async function ensureReady(song, opts = {}) {
   if (ready.has(song.id)) return ready.get(song.id);
-
-  if (!opts.force && song.demo) {
-    try {
-      const res = await fetch('charts/demo.json', { cache: 'force-cache' });
-      if (res.ok) {
-        const data = await res.json();
-        if (data.version === CHART_VERSION && data.charts) {
-          const entry = {
-            charts: data.charts,
-            info: { ...data.info, onsetCount: data.info.onsets, source: 'offline' },
-          };
-          ready.set(song.id, entry);
-          return entry;
-        }
-      }
-    } catch { /* fall back to local analysis */ }
-  }
 
   if (!opts.force && remote.has(song.id)) {
     showLoading('加载谱面…', `${song.title} · 已离线生成`);
@@ -337,18 +309,16 @@ async function openSong(song) {
       if (!ok) return;
     }
   }
-  const prebuilt = song.demo || remote.has(song.id) || ready.has(song.id);
-  if (!prebuilt) {
-    showLoading('读取音频…', `${song.title} · 第一次加载会慢一点，之后走缓存`);
-    try {
-      const buffer = await getAudioBuffer(song);
-      if (!buffer) { hideLoading(); return; }
-    } catch (err) {
-      hideLoading();
-      toast('音频加载失败：' + (err.message || err));
-      return;
-    }
+  showLoading('读取音频…', `${song.title} · 第一次加载会慢一点，之后走缓存`);
+  let buffer = null;
+  try {
+    buffer = await getAudioBuffer(song);
+  } catch (err) {
+    hideLoading();
+    toast('音频加载失败：' + (err.message || err));
+    return;
   }
+  if (!buffer) { hideLoading(); return; }
   const entry = await ensureReady(song).catch((err) => {
     console.error(err);
     toast('分析失败：' + (err.message || err));
@@ -356,7 +326,6 @@ async function openSong(song) {
   });
   hideLoading();
   if (!entry) return;
-  if (!audioCache.has(song.id)) getAudioBuffer(song).catch(() => {});
   renderLibrary();
   openDifficulty(song, entry);
 }
@@ -413,14 +382,9 @@ function openDifficulty(song, entry) {
 }
 
 // ── play + result ─────────────────────────────────────────────
-async function startPlay(song, chart) {
-  let buffer = audioCache.get(song.id);
-  if (!buffer) {
-    showLoading('准备音频…', song.title);
-    buffer = await getAudioBuffer(song).catch(() => null);
-    hideLoading();
-  }
-  if (!buffer) { toast('音频还没下载好，稍后再试'); return; }
+function startPlay(song, chart) {
+  const buffer = audioCache.get(song.id);
+  if (!buffer) { toast('音频还没准备好'); return; }
   if (session) { session.destroy(); session = null; }
   lastPlay = { song, chart };
   showScreen('play');
@@ -602,8 +566,8 @@ function warmDemo() {
   const demo = allSongs.find((s) => s.id === 'demo');
   if (!demo) return;
   const run = () => { getAudioBuffer(demo).catch(() => {}); };
-  if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 1500 });
-  else setTimeout(run, 800);
+  if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 5000 });
+  else setTimeout(run, 2500);
 }
 
 // ── boot ──────────────────────────────────────────────────────

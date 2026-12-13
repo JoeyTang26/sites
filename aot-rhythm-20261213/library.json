@@ -1,0 +1,708 @@
+{
+ "version": 2,
+ "generatedAt": "2026-12-13T13:34:15.034Z",
+ "songs": {
+  "aot01": {
+   "audio": "audio/aot01.mp3",
+   "bpm": 180.71,
+   "duration": 310.7,
+   "onsets": 1381,
+   "sections": 19,
+   "levels": {
+    "EZ": 4,
+    "HD": 11,
+    "IN": 16
+   },
+   "notes": {
+    "EZ": 545,
+    "HD": 1098,
+    "IN": 1576
+   },
+   "analysisMs": 619
+  },
+  "aot02": {
+   "audio": "audio/aot02.mp3",
+   "bpm": 170.02,
+   "duration": 293.7,
+   "onsets": 1136,
+   "sections": 13,
+   "levels": {
+    "EZ": 4,
+    "HD": 10,
+    "IN": 15
+   },
+   "notes": {
+    "EZ": 520,
+    "HD": 964,
+    "IN": 1345
+   },
+   "analysisMs": 584
+  },
+  "aot03": {
+   "audio": "audio/aot03.mp3",
+   "bpm": 104.97,
+   "duration": 331.9,
+   "onsets": 1930,
+   "sections": 12,
+   "levels": {
+    "EZ": 4,
+    "HD": 11,
+    "IN": 15
+   },
+   "notes": {
+    "EZ": 604,
+    "HD": 1166,
+    "IN": 1484
+   },
+   "analysisMs": 662
+  },
+  "aot04": {
+   "audio": "audio/aot04.mp3",
+   "bpm": 92.04,
+   "duration": 207.5,
+   "onsets": 832,
+   "sections": 19,
+   "levels": {
+    "EZ": 4,
+    "HD": 9,
+    "IN": 13
+   },
+   "notes": {
+    "EZ": 346,
+    "HD": 627,
+    "IN": 758
+   },
+   "analysisMs": 416
+  },
+  "aot05": {
+   "audio": "audio/aot05.mp3",
+   "bpm": 80.01,
+   "duration": 341.4,
+   "onsets": 1690,
+   "sections": 21,
+   "levels": {
+    "EZ": 4,
+    "HD": 10,
+    "IN": 14
+   },
+   "notes": {
+    "EZ": 600,
+    "HD": 1083,
+    "IN": 1396
+   },
+   "analysisMs": 647
+  },
+  "aot06": {
+   "audio": "audio/aot06.mp3",
+   "bpm": 177.96,
+   "duration": 302.6,
+   "onsets": 1050,
+   "sections": 20,
+   "levels": {
+    "EZ": 3,
+    "HD": 8,
+    "IN": 14
+   },
+   "notes": {
+    "EZ": 444,
+    "HD": 762,
+    "IN": 1113
+   },
+   "analysisMs": 579
+  },
+  "aot07": {
+   "audio": "audio/aot07.mp3",
+   "bpm": 132.01,
+   "duration": 263.7,
+   "onsets": 1058,
+   "sections": 10,
+   "levels": {
+    "EZ": 4,
+    "HD": 10,
+    "IN": 14
+   },
+   "notes": {
+    "EZ": 475,
+    "HD": 872,
+    "IN": 1101
+   },
+   "analysisMs": 528
+  },
+  "aot08": {
+   "audio": "audio/aot08.mp3",
+   "bpm": 136.75,
+   "duration": 240.6,
+   "onsets": 971,
+   "sections": 14,
+   "levels": {
+    "EZ": 3,
+    "HD": 8,
+    "IN": 13
+   },
+   "notes": {
+    "EZ": 361,
+    "HD": 633,
+    "IN": 773
+   },
+   "analysisMs": 453
+  },
+  "aot09": {
+   "audio": "audio/aot09.mp3",
+   "bpm": 177.96,
+   "duration": 276.3,
+   "onsets": 1258,
+   "sections": 15,
+   "levels": {
+    "EZ": 4,
+    "HD": 12,
+    "IN": 16
+   },
+   "notes": {
+    "EZ": 508,
+    "HD": 1053,
+    "IN": 1469
+   },
+   "analysisMs": 535
+  },
+  "aot10": {
+   "audio": "audio/aot10.mp3",
+   "bpm": 98.69,
+   "duration": 267.5,
+   "onsets": 1043,
+   "sections": 9,
+   "levels": {
+    "EZ": 3,
+    "HD": 8,
+    "IN": 13
+   },
+   "notes": {
+    "EZ": 391,
+    "HD": 723,
+    "IN": 946
+   },
+   "analysisMs": 507
+  },
+  "aot11": {
+   "audio": "audio/aot11.mp3",
+   "bpm": 72.03,
+   "duration": 280.5,
+   "onsets": 1140,
+   "sections": 10,
+   "levels": {
+    "EZ": 5,
+    "HD": 10,
+    "IN": 14
+   },
+   "notes": {
+    "EZ": 526,
+    "HD": 928,
+    "IN": 1101
+   },
+   "analysisMs": 526
+  },
+  "aot12": {
+   "audio": "audio/aot12.mp3",
+   "bpm": 137,
+   "duration": 181.6,
+   "onsets": 615,
+   "sections": 14,
+   "levels": {
+    "EZ": 3,
+    "HD": 9,
+    "IN": 13
+   },
+   "notes": {
+    "EZ": 272,
+    "HD": 509,
+    "IN": 654
+   },
+   "analysisMs": 340
+  },
+  "aot13": {
+   "audio": "audio/aot13.mp3",
+   "bpm": 145.05,
+   "duration": 220.8,
+   "onsets": 869,
+   "sections": 14,
+   "levels": {
+    "EZ": 5,
+    "HD": 10,
+    "IN": 15
+   },
+   "notes": {
+    "EZ": 416,
+    "HD": 730,
+    "IN": 960
+   },
+   "analysisMs": 422
+  },
+  "aot14": {
+   "audio": "audio/aot14.mp3",
+   "bpm": 179.96,
+   "duration": 227.7,
+   "onsets": 831,
+   "sections": 14,
+   "levels": {
+    "EZ": 3,
+    "HD": 9,
+    "IN": 14
+   },
+   "notes": {
+    "EZ": 351,
+    "HD": 667,
+    "IN": 917
+   },
+   "analysisMs": 440
+  },
+  "aot15": {
+   "audio": "audio/aot15.mp3",
+   "bpm": 80.01,
+   "duration": 121.7,
+   "onsets": 437,
+   "sections": 6,
+   "levels": {
+    "EZ": 4,
+    "HD": 9,
+    "IN": 13
+   },
+   "notes": {
+    "EZ": 209,
+    "HD": 345,
+    "IN": 412
+   },
+   "analysisMs": 235
+  },
+  "aot16": {
+   "audio": "audio/aot16.mp3",
+   "bpm": 155.61,
+   "duration": 240.7,
+   "onsets": 1183,
+   "sections": 10,
+   "levels": {
+    "EZ": 5,
+    "HD": 11,
+    "IN": 16
+   },
+   "notes": {
+    "EZ": 470,
+    "HD": 860,
+    "IN": 1174
+   },
+   "analysisMs": 454
+  },
+  "aot17": {
+   "audio": "audio/aot17.mp3",
+   "bpm": 74.9,
+   "duration": 235.4,
+   "onsets": 933,
+   "sections": 15,
+   "levels": {
+    "EZ": 3,
+    "HD": 8,
+    "IN": 12
+   },
+   "notes": {
+    "EZ": 385,
+    "HD": 618,
+    "IN": 730
+   },
+   "analysisMs": 456
+  },
+  "aot18": {
+   "audio": "audio/aot18.mp3",
+   "bpm": 134,
+   "duration": 284.8,
+   "onsets": 1166,
+   "sections": 14,
+   "levels": {
+    "EZ": 4,
+    "HD": 9,
+    "IN": 14
+   },
+   "notes": {
+    "EZ": 476,
+    "HD": 863,
+    "IN": 1107
+   },
+   "analysisMs": 546
+  },
+  "aot19": {
+   "audio": "audio/aot19.mp3",
+   "bpm": 150,
+   "duration": 200.7,
+   "onsets": 992,
+   "sections": 9,
+   "levels": {
+    "EZ": 5,
+    "HD": 12,
+    "IN": 16
+   },
+   "notes": {
+    "EZ": 394,
+    "HD": 777,
+    "IN": 1060
+   },
+   "analysisMs": 379
+  },
+  "aot20": {
+   "audio": "audio/aot20.mp3",
+   "bpm": 92.04,
+   "duration": 266.2,
+   "onsets": 1154,
+   "sections": 14,
+   "levels": {
+    "EZ": 4,
+    "HD": 10,
+    "IN": 15
+   },
+   "notes": {
+    "EZ": 456,
+    "HD": 875,
+    "IN": 1129
+   },
+   "analysisMs": 502
+  },
+  "aot21": {
+   "audio": "audio/aot21.mp3",
+   "bpm": 75,
+   "duration": 340.8,
+   "onsets": 1464,
+   "sections": 21,
+   "levels": {
+    "EZ": 3,
+    "HD": 8,
+    "IN": 12
+   },
+   "notes": {
+    "EZ": 532,
+    "HD": 869,
+    "IN": 1031
+   },
+   "analysisMs": 661
+  },
+  "aot22": {
+   "audio": "audio/aot22.mp3",
+   "bpm": 172.02,
+   "duration": 275.3,
+   "onsets": 988,
+   "sections": 14,
+   "levels": {
+    "EZ": 4,
+    "HD": 10,
+    "IN": 15
+   },
+   "notes": {
+    "EZ": 505,
+    "HD": 911,
+    "IN": 1235
+   },
+   "analysisMs": 533
+  },
+  "aot23": {
+   "audio": "audio/aot23.mp3",
+   "bpm": 104.97,
+   "duration": 257.7,
+   "onsets": 1005,
+   "sections": 15,
+   "levels": {
+    "EZ": 3,
+    "HD": 9,
+    "IN": 13
+   },
+   "notes": {
+    "EZ": 414,
+    "HD": 738,
+    "IN": 920
+   },
+   "analysisMs": 513
+  },
+  "aot25": {
+   "audio": "audio/aot25.mp3",
+   "bpm": 125.03,
+   "duration": 256.9,
+   "onsets": 1107,
+   "sections": 13,
+   "levels": {
+    "EZ": 4,
+    "HD": 10,
+    "IN": 15
+   },
+   "notes": {
+    "EZ": 453,
+    "HD": 861,
+    "IN": 1130
+   },
+   "analysisMs": 556
+  },
+  "aot26": {
+   "audio": "audio/aot26.mp3",
+   "bpm": 127.05,
+   "duration": 267.1,
+   "onsets": 1111,
+   "sections": 16,
+   "levels": {
+    "EZ": 2,
+    "HD": 8,
+    "IN": 12
+   },
+   "notes": {
+    "EZ": 358,
+    "HD": 658,
+    "IN": 826
+   },
+   "analysisMs": 480
+  },
+  "aot27": {
+   "audio": "audio/aot27.mp3",
+   "bpm": 138.06,
+   "duration": 206,
+   "onsets": 751,
+   "sections": 15,
+   "levels": {
+    "EZ": 4,
+    "HD": 9,
+    "IN": 14
+   },
+   "notes": {
+    "EZ": 365,
+    "HD": 638,
+    "IN": 821
+   },
+   "analysisMs": 375
+  },
+  "aot28": {
+   "audio": "audio/aot28.mp3",
+   "bpm": 117.09,
+   "duration": 380.1,
+   "onsets": 1643,
+   "sections": 18,
+   "levels": {
+    "EZ": 3,
+    "HD": 9,
+    "IN": 13
+   },
+   "notes": {
+    "EZ": 572,
+    "HD": 1067,
+    "IN": 1324
+   },
+   "analysisMs": 711
+  },
+  "aot29": {
+   "audio": "audio/aot29.mp3",
+   "bpm": 179.96,
+   "duration": 236.3,
+   "onsets": 947,
+   "sections": 14,
+   "levels": {
+    "EZ": 4,
+    "HD": 11,
+    "IN": 16
+   },
+   "notes": {
+    "EZ": 435,
+    "HD": 869,
+    "IN": 1175
+   },
+   "analysisMs": 421
+  },
+  "aot31": {
+   "audio": "audio/aot31.mp3",
+   "bpm": 80.01,
+   "duration": 289.7,
+   "onsets": 785,
+   "sections": 15,
+   "levels": {
+    "EZ": 2,
+    "HD": 7,
+    "IN": 12
+   },
+   "notes": {
+    "EZ": 374,
+    "HD": 608,
+    "IN": 769
+   },
+   "analysisMs": 514
+  },
+  "aot32": {
+   "audio": "audio/aot32.mp3",
+   "bpm": 104.97,
+   "duration": 221.4,
+   "onsets": 782,
+   "sections": 8,
+   "levels": {
+    "EZ": 4,
+    "HD": 10,
+    "IN": 15
+   },
+   "notes": {
+    "EZ": 406,
+    "HD": 730,
+    "IN": 950
+   },
+   "analysisMs": 393
+  },
+  "aot33": {
+   "audio": "audio/aot33.mp3",
+   "bpm": 174.02,
+   "duration": 359.3,
+   "onsets": 1629,
+   "sections": 19,
+   "levels": {
+    "EZ": 4,
+    "HD": 10,
+    "IN": 15
+   },
+   "notes": {
+    "EZ": 602,
+    "HD": 1173,
+    "IN": 1625
+   },
+   "analysisMs": 644
+  },
+  "aot35": {
+   "audio": "audio/aot35.mp3",
+   "bpm": 134.01,
+   "duration": 253.9,
+   "onsets": 964,
+   "sections": 11,
+   "levels": {
+    "EZ": 5,
+    "HD": 10,
+    "IN": 15
+   },
+   "notes": {
+    "EZ": 494,
+    "HD": 862,
+    "IN": 1147
+   },
+   "analysisMs": 462
+  },
+  "aot36": {
+   "audio": "audio/aot36.mp3",
+   "bpm": 80.01,
+   "duration": 162.5,
+   "onsets": 765,
+   "sections": 17,
+   "levels": {
+    "EZ": 4,
+    "HD": 9,
+    "IN": 14
+   },
+   "notes": {
+    "EZ": 282,
+    "HD": 482,
+    "IN": 632
+   },
+   "analysisMs": 303
+  },
+  "aot37": {
+   "audio": "audio/aot37.mp3",
+   "bpm": 136,
+   "duration": 274.6,
+   "onsets": 1196,
+   "sections": 15,
+   "levels": {
+    "EZ": 4,
+    "HD": 9,
+    "IN": 14
+   },
+   "notes": {
+    "EZ": 455,
+    "HD": 820,
+    "IN": 1082
+   },
+   "analysisMs": 530
+  },
+  "aot38": {
+   "audio": "audio/aot38.mp3",
+   "bpm": 132.01,
+   "duration": 321.6,
+   "onsets": 1316,
+   "sections": 21,
+   "levels": {
+    "EZ": 5,
+    "HD": 12,
+    "IN": 16
+   },
+   "notes": {
+    "EZ": 632,
+    "HD": 1239,
+    "IN": 1593
+   },
+   "analysisMs": 575
+  },
+  "aot39": {
+   "audio": "audio/aot39.mp3",
+   "bpm": 136,
+   "duration": 221.8,
+   "onsets": 785,
+   "sections": 11,
+   "levels": {
+    "EZ": 3,
+    "HD": 8,
+    "IN": 14
+   },
+   "notes": {
+    "EZ": 336,
+    "HD": 584,
+    "IN": 815
+   },
+   "analysisMs": 404
+  },
+  "ex90": {
+   "audio": "audio/ex90.mp3",
+   "bpm": 146.66,
+   "duration": 366.6,
+   "onsets": 1564,
+   "sections": 11,
+   "levels": {
+    "EZ": 4,
+    "HD": 9,
+    "IN": 14
+   },
+   "notes": {
+    "EZ": 611,
+    "HD": 1071,
+    "IN": 1442
+   },
+   "analysisMs": 676
+  },
+  "ex98": {
+   "audio": "audio/ex98.mp3",
+   "bpm": 73.04,
+   "duration": 259.7,
+   "onsets": 935,
+   "sections": 8,
+   "levels": {
+    "EZ": 4,
+    "HD": 9,
+    "IN": 13
+   },
+   "notes": {
+    "EZ": 454,
+    "HD": 762,
+    "IN": 877
+   },
+   "analysisMs": 473
+  },
+  "aot34": {
+   "audio": "audio/aot34.mp3",
+   "bpm": 124.03,
+   "duration": 178.2,
+   "onsets": 692,
+   "sections": 6,
+   "levels": {
+    "EZ": 4,
+    "HD": 10,
+    "IN": 15
+   },
+   "notes": {
+    "EZ": 325,
+    "HD": 611,
+    "IN": 777
+   },
+   "analysisMs": 318
+  }
+ }
+}

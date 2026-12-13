@@ -309,13 +309,22 @@ async function openSong(song) {
       if (!ok) return;
     }
   }
-  const buffer = await getAudioBuffer(song);
-  if (!buffer) return;
+  showLoading('读取音频…', `${song.title} · 第一次加载会慢一点，之后走缓存`);
+  let buffer = null;
+  try {
+    buffer = await getAudioBuffer(song);
+  } catch (err) {
+    hideLoading();
+    toast('音频加载失败：' + (err.message || err));
+    return;
+  }
+  if (!buffer) { hideLoading(); return; }
   const entry = await ensureReady(song).catch((err) => {
     console.error(err);
     toast('分析失败：' + (err.message || err));
     return null;
   });
+  hideLoading();
   if (!entry) return;
   renderLibrary();
   openDifficulty(song, entry);
@@ -553,6 +562,14 @@ function openCalibration() {
   panel.querySelector('#btn-calib-cancel').onclick = openSettings;
 }
 
+function warmDemo() {
+  const demo = allSongs.find((s) => s.id === 'demo');
+  if (!demo) return;
+  const run = () => { getAudioBuffer(demo).catch(() => {}); };
+  if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 5000 });
+  else setTimeout(run, 2500);
+}
+
 // ── boot ──────────────────────────────────────────────────────
 function wireChrome() {
   $('#btn-settings').onclick = openSettings;
@@ -655,6 +672,7 @@ async function boot() {
   renderLibrary();
   await unlockAudio().catch(() => {});
   await restoreCaches();
+  warmDemo();
 }
 
 // debug hook used by the headless test harness

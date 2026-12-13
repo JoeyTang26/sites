@@ -566,8 +566,8 @@ function warmDemo() {
   const demo = allSongs.find((s) => s.id === 'demo');
   if (!demo) return;
   const run = () => { getAudioBuffer(demo).catch(() => {}); };
-  if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 5000 });
-  else setTimeout(run, 2500);
+  if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 1500 });
+  else setTimeout(run, 800);
 }
 
 // ── boot ──────────────────────────────────────────────────────

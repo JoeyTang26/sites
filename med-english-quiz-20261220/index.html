@@ -64,6 +64,8 @@
   .btn-primary:active:not(:disabled){transform:translateY(0)}
   .btn-ghost{background:#fff;border-color:var(--line-strong);color:var(--ink)}
   .btn-ghost:hover:not(:disabled){border-color:var(--brand);color:var(--brand-dark);background:var(--brand-soft)}
+  .btn-light{background:#fff;color:var(--brand-dark);border-color:transparent;box-shadow:0 10px 22px -14px rgba(0,0,0,.4)}
+  .btn-light:hover:not(:disabled){background:#f0fbf7;transform:translateY(-1px)}
   .btn-lg{font-size:1rem;padding:14px 30px;border-radius:14px}
   .link-btn{background:none;border:0;padding:4px 6px;font-size:.82rem;color:var(--brand);cursor:pointer;border-radius:6px}
   .link-btn:hover{background:var(--brand-soft)}
@@ -81,6 +83,14 @@
   .stat{display:flex;flex-direction:column}
   .stat strong{font-size:1.45rem;color:var(--brand-dark);line-height:1.1}
   .stat span{font-size:.78rem;color:var(--muted)}
+  .exam-card{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 24px;margin-bottom:16px;position:relative;overflow:hidden;color:#fff;border-color:transparent;background:linear-gradient(120deg,#0e7c6b 0%,#0b6d5e 55%,#0a5f52 100%);box-shadow:0 18px 38px -24px rgba(10,95,82,.8)}
+  .exam-card::after{content:"";position:absolute;right:-40px;top:-70px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16) 0,rgba(255,255,255,0) 70%);pointer-events:none}
+  .exam-copy{position:relative;z-index:1;min-width:0}
+  .exam-card .exam-eyebrow{font-size:.66rem;letter-spacing:.18em;font-weight:700;color:#b2eadc;margin-bottom:6px}
+  .exam-card h2{margin:0 0 6px;font-size:1.15rem;letter-spacing:.01em}
+  .exam-card p{margin:0;font-size:.85rem;line-height:1.55;color:rgba(255,255,255,.82);max-width:58ch}
+  .exam-card p strong{color:#fff}
+  .exam-card .btn{position:relative;z-index:1;flex:0 0 auto}
   .setup-card{padding:22px 24px;margin-bottom:16px}
   .section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
   .section-head h2{margin:0;font-size:1rem;letter-spacing:.01em}
@@ -198,6 +208,8 @@
     .header-note{display:none}
     .hero{padding:24px 20px 22px}
     .stat-row{gap:20px}
+    .exam-card{flex-direction:column;align-items:stretch;gap:16px;padding:20px}
+    .exam-card .btn{width:100%}
     .setup-card{padding:18px 16px}
     .unit-grid{grid-template-columns:1fr}
     .question-card{padding:20px 16px 18px}
@@ -237,12 +249,21 @@
       <div class="hero card">
         <div class="eyebrow">VOCABULARY QUIZ</div>
         <h1>背单词不如测一测</h1>
-        <p class="lead">从英文释义里认出正确的医学术语。选好单元就能开始，答完立刻判分，错题会自动收进错题本，随时可以重做。</p>
+        <p class="lead">从英文释义里认出正确的医学术语。可以按单元练习，也可以随机抽 20 题来一场考试；答完立刻判分，错题会自动收进错题本。</p>
         <div class="stat-row">
           <div class="stat"><strong>140</strong><span>道原题</span></div>
           <div class="stat"><strong>7</strong><span>个单元</span></div>
           <div class="stat"><strong>2</strong><span>种题型分区</span></div>
         </div>
+      </div>
+
+      <div class="card exam-card">
+        <div class="exam-copy">
+          <div class="exam-eyebrow">RANDOM EXAM</div>
+          <h2>随机考试 · 20 题</h2>
+          <p>从全部 140 道题里随机抽 20 道，不受单元选择影响；答完立刻判分，错题自动进错题本。</p>
+        </div>
+        <button type="button" class="btn btn-light btn-lg" id="btnExam">开始随机考试</button>
       </div>
 
       <div class="card setup-card">
@@ -861,9 +882,9 @@ const QUESTIONS = [
    "prosthesis",
    "graft"
   ],
-  "answer": 1,
-  "answerText": "transplant",
-  "answerZh": "移植"
+  "answer": 3,
+  "answerText": "graft",
+  "answerZh": "移植物"
  },
  {
   "id": "u2-1-7",
@@ -3036,6 +3057,7 @@ const QUESTIONS = [
 /* ================= 基础设置 ================= */
 const LETTERS = ['A', 'B', 'C', 'D'];
 const STORE_KEY = 'medvocab.quiz.wrong.v1';
+const EXAM_SIZE = 20;
 const SECTION_LABEL = { 1: '面授 · 课后任务', 2: '自主学习 · 单元小测' };
 const UNIT_INFO = (() => {
   const map = new Map();
@@ -3059,7 +3081,8 @@ const state = {
   wrongCount: 0,
   sessionAnswers: [],
   startedAt: 0,
-  wrongOnly: false
+  wrongOnly: false,
+  exam: false
 };
 
 let currentScreen = 'setup';
@@ -3195,6 +3218,7 @@ function startQuiz(ids, opts = {}) {
   }
   state.sessionIds = validIds.slice();
   state.wrongOnly = !!opts.wrongOnly;
+  state.exam = !!opts.exam;
   let list = validIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean).map(prepareQuestion);
   if (state.shuffleQuestions && !opts.keepOrder) shuffle(list);
 
@@ -3213,6 +3237,14 @@ function startQuiz(ids, opts = {}) {
 
 function startFromSetup() {
   startQuiz(selectedQuestions().map(q => q.id));
+}
+
+function startExam() {
+  const pool = QUESTIONS.map(q => q.id);
+  shuffle(pool);
+  const picked = new Set(pool.slice(0, Math.min(EXAM_SIZE, pool.length)));
+  const ids = QUESTIONS.filter(q => picked.has(q.id)).map(q => q.id);
+  startQuiz(ids, { exam: true });
 }
 
 /* ================= 答题 ================= */
@@ -3331,7 +3363,14 @@ function titleFor(pct) {
   return '别急，先把错题过一轮';
 }
 
-function subtitleFor(pct) {
+function subtitleFor(pct, isExam) {
+  if (isExam) {
+    if (pct === 100) return '这 20 题全部答对，可以再抽一套保持手感。';
+    if (pct >= 90) return '只差一点点，把错题重做一遍再抽一套。';
+    if (pct >= 75) return '大部分都掌握了，错题再练一次就稳了。';
+    if (pct >= 60) return '基础有了，先吃透这次的错题。';
+    return '错题已经收进错题本，重做一轮再来。';
+  }
   if (pct === 100) return '这一轮没有错题，可以换个单元继续挑战。';
   if (pct >= 90) return '只差一点点，把错题重做一遍会更牢。';
   if (pct >= 75) return '大部分都掌握了，错题再练一次就稳了。';
@@ -3347,7 +3386,7 @@ function showResult() {
   $('scorePct').textContent = pct + '%';
   $('scoreRing').style.setProperty('--pct', pct + '%');
   $('resultTitle').textContent = titleFor(pct);
-  $('resultSub').textContent = subtitleFor(pct);
+  $('resultSub').textContent = subtitleFor(pct, state.exam);
   $('resultCorrect').textContent = correct;
   $('resultTotal').textContent = total;
   $('resultWrong').textContent = state.wrongCount;
@@ -3379,6 +3418,8 @@ function showResult() {
   const n = wrongBook.size;
   redo.disabled = n === 0;
   redo.textContent = n ? `重做错题 · ${n} 题` : '错题本已清空';
+  $('btnRetry').textContent = state.exam ? `再抽一套 · ${EXAM_SIZE} 题` : '再测一次';
+  $('btnBackSetup').textContent = state.exam ? '返回首页' : '重新选择单元';
 
   showScreen('result');
 }
@@ -3410,6 +3451,7 @@ function bindEvents() {
   });
 
   $('btnStart').addEventListener('click', startFromSetup);
+  $('btnExam').addEventListener('click', startExam);
 
   $('btnRedoWrong').addEventListener('click', () => {
     if (wrongBook.size) startQuiz([...wrongBook], { wrongOnly: true });
@@ -3431,7 +3473,8 @@ function bindEvents() {
   });
 
   $('btnRetry').addEventListener('click', () => {
-    startQuiz(state.sessionIds, { wrongOnly: state.wrongOnly });
+    if (state.exam) startExam();
+    else startQuiz(state.sessionIds, { wrongOnly: state.wrongOnly });
   });
 
   $('btnBackSetup').addEventListener('click', showSetup);

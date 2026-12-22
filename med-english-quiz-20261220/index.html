@@ -67,6 +67,7 @@
   .btn-light{background:#fff;color:var(--brand-dark);border-color:transparent;box-shadow:0 10px 22px -14px rgba(0,0,0,.4)}
   .btn-light:hover:not(:disabled){background:#f0fbf7;transform:translateY(-1px)}
   .btn-lg{font-size:1rem;padding:14px 30px;border-radius:14px}
+  .btn-sm{font-size:.78rem;padding:6px 12px;border-radius:10px}
   .link-btn{background:none;border:0;padding:4px 6px;font-size:.82rem;color:var(--brand);cursor:pointer;border-radius:6px}
   .link-btn:hover{background:var(--brand-soft)}
   .link-btn.danger{color:var(--bad)}
@@ -137,11 +138,12 @@
   kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.7rem;background:#fff;border:1px solid var(--line-strong);border-bottom-width:2px;border-radius:5px;padding:1px 5px;color:#40554c}
 
   /* ---------- 答题 ---------- */
-  .quiz-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 14px}
-  .quiz-score{display:flex;gap:8px}
+  .quiz-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:6px 0 14px}
+  .quiz-score{display:flex;gap:8px;flex-wrap:wrap}
   .pill{font-size:.76rem;padding:4px 11px;border-radius:999px;border:1px solid transparent;background:#fff;white-space:nowrap}
   .pill-ok{color:var(--ok);background:var(--ok-soft);border-color:#c8e6d3}
   .pill-bad{color:var(--bad);background:var(--bad-soft);border-color:#f4cfc8}
+  .pill-unanswered{color:var(--muted);background:#f2f6f4;border-color:#dbe6e1}
   .pill b{font-weight:700}
   .progress-line{display:flex;align-items:center;gap:12px;margin-bottom:14px}
   .progress-track{flex:1;height:8px;border-radius:999px;background:#dfeae5;overflow:hidden}
@@ -175,7 +177,38 @@
   .feedback-answer b{color:var(--ink)}
   .feedback-choice{margin:4px 0 0;font-size:.8rem;color:var(--muted)}
   .feedback-choice:empty{display:none}
-  .question-actions{display:flex;justify-content:flex-end;margin-top:16px}
+  .question-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}
+  .question-actions .btn{min-width:108px}
+
+  /* ---------- 题目总览 ---------- */
+  body.modal-open{overflow:hidden}
+  .overview-modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+  .overview-backdrop{position:absolute;inset:0;background:rgba(10,25,20,.48);backdrop-filter:blur(3px)}
+  .overview-panel{position:relative;background:#fff;border-radius:20px;box-shadow:0 30px 80px -30px rgba(0,0,0,.5);width:min(760px,100%);max-height:86vh;display:flex;flex-direction:column;padding:22px 24px 20px;overflow:hidden;animation:fadeUp .2s ease both}
+  .overview-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:14px}
+  .overview-head h2{margin:0;font-size:1.15rem;letter-spacing:.01em}
+  .overview-sub{margin:4px 0 0;font-size:.8rem;color:var(--muted)}
+  .overview-close{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer;font-size:1rem;line-height:1;display:grid;place-items:center;flex:0 0 auto}
+  .overview-close:hover{background:var(--brand-soft);color:var(--brand-dark);border-color:var(--brand)}
+  .overview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px;overflow:auto;padding:4px 4px 6px;margin:0 -4px;flex:1}
+  .overview-grid::-webkit-scrollbar{width:8px}
+  .overview-grid::-webkit-scrollbar-thumb{background:#cbdcd4;border-radius:99px}
+  .ov-item{height:44px;border-radius:11px;border:1.5px solid var(--line);background:#fff;font-family:inherit;font-size:.82rem;font-weight:600;color:var(--muted);cursor:pointer;transition:.15s;display:grid;place-items:center}
+  .ov-item:hover{border-color:var(--brand);color:var(--brand-dark);background:#f7fbfa}
+  .ov-item.unanswered{background:#f6f9f7}
+  .ov-item.correct{background:var(--ok-soft);border-color:#9fd6b4;color:var(--ok)}
+  .ov-item.wrong{background:var(--bad-soft);border-color:#eab5ac;color:var(--bad)}
+  .ov-item.current{box-shadow:0 0 0 2px var(--brand);border-color:var(--brand);color:var(--brand-dark);font-weight:700}
+  .ov-item.correct.current{box-shadow:0 0 0 2px var(--ok);border-color:var(--ok);color:var(--ok)}
+  .ov-item.wrong.current{box-shadow:0 0 0 2px var(--bad);border-color:var(--bad);color:var(--bad)}
+  .overview-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.72rem;color:var(--muted);margin:12px 2px 0}
+  .overview-legend span{display:inline-flex;align-items:center;gap:6px}
+  .dot{width:10px;height:10px;border-radius:3px;display:inline-block;border:1.5px solid transparent}
+  .dot-correct{background:var(--ok-soft);border-color:#9fd6b4}
+  .dot-wrong{background:var(--bad-soft);border-color:#eab5ac}
+  .dot-unanswered{background:#f6f9f7;border-color:var(--line)}
+  .dot-current{background:#fff;border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
+  .overview-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;flex-wrap:wrap}
 
   /* ---------- 结果 ---------- */
   .result-hero{padding:30px;display:flex;align-items:center;gap:28px;margin-bottom:16px}
@@ -197,6 +230,7 @@
   .review-answer{font-size:.84rem;margin:0}
   .review-answer b{color:var(--ok)}
   .review-yours{font-size:.78rem;color:var(--muted);margin:3px 0 0}
+  .review-note{font-size:.75rem;color:var(--muted);margin:12px 0 0}
   .result-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
 
   /* ---------- 页脚 ---------- */
@@ -213,6 +247,11 @@
     .setup-card{padding:18px 16px}
     .unit-grid{grid-template-columns:1fr}
     .question-card{padding:20px 16px 18px}
+    .overview-modal{padding:12px}
+    .overview-panel{padding:18px 16px 16px;border-radius:18px;max-height:90vh}
+    .overview-grid{grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px}
+    .ov-item{height:40px;border-radius:9px}
+    .overview-actions .btn{flex:1}
     .wrongbook{flex-direction:column;align-items:stretch}
     .wrongbook-actions{justify-content:space-between}
     .result-hero{flex-direction:column;text-align:center;gap:18px;padding:26px 20px}
@@ -310,7 +349,7 @@
         <button type="button" class="btn btn-primary btn-lg" id="btnStart">开始测验</button>
         <p class="hint" id="startHint"></p>
       </div>
-      <p class="kbd-hint">答题时可按 <kbd>A</kbd>–<kbd>D</kbd> 或 <kbd>1</kbd>–<kbd>4</kbd> 选择，<kbd>Enter</kbd> 进入下一题。</p>
+      <p class="kbd-hint">答题时可按 <kbd>A</kbd>–<kbd>D</kbd> 或 <kbd>1</kbd>–<kbd>4</kbd> 选择，<kbd>←</kbd> <kbd>→</kbd> 翻题，<kbd>Enter</kbd> 下一题；不答也能直接翻页。</p>
     </section>
 
     <!-- ============ 答题 ============ -->
@@ -320,11 +359,13 @@
         <div class="quiz-score">
           <span class="pill pill-ok">正确 <b id="quizCorrect">0</b></span>
           <span class="pill pill-bad">错误 <b id="quizWrong">0</b></span>
+          <span class="pill pill-unanswered">未答 <b id="quizUnanswered">0</b></span>
         </div>
       </div>
       <div class="progress-line">
         <div class="progress-track"><span id="progressFill"></span></div>
         <span class="progress-label" id="progressLabel">1 / 1</span>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnOverview" aria-label="打开题目总览">总览</button>
       </div>
       <div class="card question-card" id="questionCard">
         <div class="question-meta">
@@ -342,7 +383,8 @@
           <p class="feedback-choice" id="feedbackChoice"></p>
         </div>
         <div class="question-actions">
-          <button type="button" class="btn btn-primary" id="btnNext" hidden>下一题</button>
+          <button type="button" class="btn btn-ghost" id="btnPrev">← 上一题</button>
+          <button type="button" class="btn btn-primary" id="btnNext">下一题 →</button>
         </div>
       </div>
     </section>
@@ -363,6 +405,7 @@
           <div class="result-stats">
             <span>答对 <b id="resultCorrect">0</b> / <b id="resultTotal">0</b></span>
             <span>错误 <b id="resultWrong">0</b></span>
+            <span>未答 <b id="resultUnanswered">0</b></span>
             <span>用时 <b id="resultTime">00:00</b></span>
           </div>
         </div>
@@ -370,9 +413,10 @@
 
       <div class="card review-card" id="reviewCard" hidden>
         <div class="section-head">
-          <h2>错题回顾 <span class="count-badge" id="reviewCount">0</span></h2>
+          <h2>错题与未答回顾 <span class="count-badge" id="reviewCount">0</span></h2>
         </div>
         <div class="review-list" id="reviewList"></div>
+        <p class="review-note" id="reviewNote" hidden>未答的题会出现在回顾里，但不会自动加入错题本。</p>
       </div>
 
       <div class="result-actions">
@@ -382,6 +426,30 @@
       </div>
     </section>
   </main>
+
+  <div class="overview-modal" id="overviewModal" hidden>
+    <div class="overview-backdrop" id="overviewBackdrop"></div>
+    <div class="overview-panel" role="dialog" aria-modal="true" aria-labelledby="overviewTitle">
+      <div class="overview-head">
+        <div>
+          <h2 id="overviewTitle">题目总览</h2>
+          <p class="overview-sub" id="overviewSub"></p>
+        </div>
+        <button type="button" class="overview-close" id="btnOverviewClose" aria-label="关闭总览">✕</button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+      <div class="overview-legend" aria-hidden="true">
+        <span><i class="dot dot-correct"></i>答对</span>
+        <span><i class="dot dot-wrong"></i>答错</span>
+        <span><i class="dot dot-unanswered"></i>未答</span>
+        <span><i class="dot dot-current"></i>当前</span>
+      </div>
+      <div class="overview-actions">
+        <button type="button" class="btn btn-ghost" id="btnOverviewContinue">继续答题</button>
+        <button type="button" class="btn btn-primary" id="btnOverviewFinish">查看结果</button>
+      </div>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <span>题库：医学英语（下册）Unit 1–7 词汇题 · 140 题</span>
@@ -3075,17 +3143,14 @@ const state = {
   quiz: [],
   sessionIds: [],
   index: 0,
-  answered: false,
-  chosen: null,
-  correctCount: 0,
-  wrongCount: 0,
-  sessionAnswers: [],
+  answers: [],
   startedAt: 0,
   wrongOnly: false,
   exam: false
 };
 
 let currentScreen = 'setup';
+let lastOverviewFocus = null;
 
 const $ = id => document.getElementById(id);
 const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -3127,6 +3192,18 @@ function formatDuration(ms) {
   return `${m}:${s}`;
 }
 
+function getCounts() {
+  let correct = 0;
+  let wrong = 0;
+  state.answers.forEach(a => {
+    if (!a) return;
+    if (a.correct) correct++;
+    else wrong++;
+  });
+  const total = state.answers.length;
+  return { total, correct, wrong, answered: correct + wrong, unanswered: total - correct - wrong };
+}
+
 function restartAnimation(el) {
   el.style.animation = 'none';
   void el.offsetWidth;
@@ -3143,6 +3220,7 @@ function showScreen(name) {
   $('screen-setup').hidden = name !== 'setup';
   $('screen-quiz').hidden = name !== 'quiz';
   $('screen-result').hidden = name !== 'result';
+  if (name !== 'quiz') closeOverview(false);
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -3224,11 +3302,7 @@ function startQuiz(ids, opts = {}) {
 
   state.quiz = list;
   state.index = 0;
-  state.answered = false;
-  state.chosen = null;
-  state.correctCount = 0;
-  state.wrongCount = 0;
-  state.sessionAnswers = [];
+  state.answers = new Array(list.length).fill(null);
   state.startedAt = Date.now();
 
   showScreen('quiz');
@@ -3248,21 +3322,59 @@ function startExam() {
 }
 
 /* ================= 答题 ================= */
-function renderQuestion() {
-  const q = state.quiz[state.index];
-  const total = state.quiz.length;
+function updateScorePills() {
+  const counts = getCounts();
+  $('quizCorrect').textContent = counts.correct;
+  $('quizWrong').textContent = counts.wrong;
+  $('quizUnanswered').textContent = counts.unanswered;
+}
 
-  state.answered = false;
-  state.chosen = null;
+function updateNavButtons() {
+  $('btnPrev').disabled = state.index <= 0;
+  $('btnNext').textContent = state.index === state.quiz.length - 1 ? '查看结果 →' : '下一题 →';
+}
 
-  $('questionTag').textContent = `Unit ${q.unit} · ${q.unitName} · ${SECTION_LABEL[q.section] || q.sectionName}`;
-  $('definition').textContent = q.definition;
-
+function resetFeedback() {
   const fb = $('feedback');
   fb.hidden = true;
   fb.className = 'feedback';
   $('feedbackChoice').textContent = '';
-  $('feedbackAnswer').textContent = '';
+  $('feedbackAnswer').innerHTML = '';
+}
+
+function paintAnsweredState(focusNext) {
+  const q = state.quiz[state.index];
+  const result = state.answers[state.index];
+  if (!result) return;
+
+  $('options').querySelectorAll('.option').forEach((btn, idx) => {
+    btn.disabled = true;
+    if (idx === q.answer) btn.classList.add('correct');
+    else if (idx === result.chosen) btn.classList.add('wrong');
+    else btn.classList.add('dim');
+  });
+
+  const fb = $('feedback');
+  fb.hidden = false;
+  fb.className = 'feedback ' + (result.correct ? 'ok' : 'bad');
+  $('feedbackIcon').textContent = result.correct ? '✓' : '✕';
+  $('feedbackTitle').textContent = result.correct ? '回答正确' : '回答错误';
+  $('feedbackAnswer').innerHTML = '正确答案：<b>' + esc(answerLabel(q)) + '</b>';
+  $('feedbackChoice').textContent = result.correct
+    ? ''
+    : `你的选择：${LETTERS[result.chosen]}. ${result.chosenText}`;
+
+  if (focusNext) $('btnNext').focus({ preventScroll: true });
+}
+
+function renderQuestion() {
+  const q = state.quiz[state.index];
+  const total = state.quiz.length;
+
+  $('questionTag').textContent = `Unit ${q.unit} · ${q.unitName} · ${SECTION_LABEL[q.section] || q.sectionName}`;
+  $('definition').textContent = q.definition;
+
+  resetFeedback();
 
   $('options').innerHTML = q.options.map((text, i) =>
     `<button type="button" class="option" data-index="${i}">
@@ -3275,83 +3387,110 @@ function renderQuestion() {
   });
 
   $('progressLabel').textContent = `${state.index + 1} / ${total}`;
-  $('progressFill').style.width = `${(state.index / total) * 100}%`;
-  $('quizCorrect').textContent = state.correctCount;
-  $('quizWrong').textContent = state.wrongCount;
+  $('progressFill').style.width = `${((state.index + 1) / total) * 100}%`;
+  updateScorePills();
+  updateNavButtons();
 
-  const next = $('btnNext');
-  next.hidden = true;
-  next.textContent = state.index === total - 1 ? '查看结果' : '下一题';
+  if (state.answers[state.index]) paintAnsweredState(false);
 
   restartAnimation($('questionCard'));
 }
 
 function chooseAnswer(i) {
-  if (state.answered) return;
+  if (state.answers[state.index]) return;
   const q = state.quiz[state.index];
   const isCorrect = i === q.answer;
 
-  state.answered = true;
-  state.chosen = i;
-
-  if (isCorrect) {
-    state.correctCount++;
-    wrongBook.delete(q.id);
-  } else {
-    state.wrongCount++;
-    wrongBook.add(q.id);
-  }
-  saveWrongBook();
-
-  state.sessionAnswers.push({
-    qid: q.id,
+  state.answers[state.index] = {
     chosen: i,
     chosenText: q.options[i],
-    correct: isCorrect,
-    question: q
-  });
+    correct: isCorrect
+  };
 
-  $('options').querySelectorAll('.option').forEach((btn, idx) => {
-    btn.disabled = true;
-    if (idx === q.answer) btn.classList.add('correct');
-    else if (idx === i) btn.classList.add('wrong');
-    else btn.classList.add('dim');
-  });
+  if (isCorrect) wrongBook.delete(q.id);
+  else wrongBook.add(q.id);
+  saveWrongBook();
 
-  const fb = $('feedback');
-  fb.hidden = false;
-  fb.className = 'feedback ' + (isCorrect ? 'ok' : 'bad');
-  $('feedbackIcon').textContent = isCorrect ? '✓' : '✕';
-  $('feedbackTitle').textContent = isCorrect ? '回答正确' : '回答错误';
+  paintAnsweredState(true);
+  updateScorePills();
+}
 
-  const answerEl = $('feedbackAnswer');
-  answerEl.innerHTML = '正确答案：<b>' + esc(answerLabel(q)) + '</b>';
-  $('feedbackChoice').textContent = isCorrect ? '' : `你的选择：${LETTERS[i]}. ${q.options[i]}`;
+function goTo(index) {
+  if (index < 0 || index >= state.quiz.length) return;
+  state.index = index;
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 
-  $('progressFill').style.width = `${((state.index + 1) / state.quiz.length) * 100}%`;
-  $('quizCorrect').textContent = state.correctCount;
-  $('quizWrong').textContent = state.wrongCount;
-
-  const next = $('btnNext');
-  next.hidden = false;
-  next.textContent = state.index === state.quiz.length - 1 ? '查看结果' : '下一题';
-  next.focus({ preventScroll: true });
+function prevQuestion() {
+  if (state.index > 0) goTo(state.index - 1);
 }
 
 function nextQuestion() {
-  if (!state.answered) return;
-  if (state.index + 1 < state.quiz.length) {
-    state.index++;
-    renderQuestion();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  } else {
-    showResult();
+  if (state.index + 1 < state.quiz.length) goTo(state.index + 1);
+  else finishQuiz();
+}
+
+function finishQuiz() {
+  const counts = getCounts();
+  if (counts.unanswered > 0) {
+    if (!confirm(`还有 ${counts.unanswered} 题未作答，确定结束本轮吗？`)) return;
   }
+  closeOverview(false);
+  showResult();
 }
 
 function quitQuiz() {
-  if (state.sessionAnswers.length > 0 && !confirm('退出本轮测验吗？本轮进度不会保存。')) return;
+  if (getCounts().answered > 0 && !confirm('退出本轮测验吗？本轮进度不会保存。')) return;
   showSetup();
+}
+
+/* ================= 题目总览 ================= */
+function openOverview() {
+  if (currentScreen !== 'quiz') return;
+  lastOverviewFocus = document.activeElement;
+  $('overviewModal').hidden = false;
+  document.body.classList.add('modal-open');
+  renderOverview();
+  $('btnOverviewClose').focus({ preventScroll: true });
+}
+
+function closeOverview(restoreFocus = true) {
+  const modal = $('overviewModal');
+  if (!modal || modal.hidden) return;
+  modal.hidden = true;
+  document.body.classList.remove('modal-open');
+  if (restoreFocus && lastOverviewFocus && typeof lastOverviewFocus.focus === 'function') {
+    lastOverviewFocus.focus({ preventScroll: true });
+  }
+}
+
+function renderOverview() {
+  const counts = getCounts();
+  $('overviewSub').textContent = `已答 ${counts.answered} / ${counts.total} · 答对 ${counts.correct} · 答错 ${counts.wrong} · 未答 ${counts.unanswered}`;
+
+  $('overviewGrid').innerHTML = state.quiz.map((q, i) => {
+    const ans = state.answers[i];
+    let status = 'unanswered';
+    let label = '未答';
+    if (ans) {
+      status = ans.correct ? 'correct' : 'wrong';
+      label = ans.correct ? '答对' : '答错';
+    }
+    const current = i === state.index ? ' current' : '';
+    const currentAttr = i === state.index ? ' aria-current="true"' : '';
+    return `<button type="button" class="ov-item ${status}${current}" data-index="${i}" aria-label="第 ${i + 1} 题，${label}${i === state.index ? '，当前题' : ''}"${currentAttr}>${i + 1}</button>`;
+  }).join('');
+
+  $('overviewGrid').querySelectorAll('.ov-item').forEach(btn => {
+    btn.addEventListener('click', () => {
+      closeOverview(false);
+      goTo(Number(btn.dataset.index));
+    });
+  });
+
+  const current = $('overviewGrid').querySelector('.ov-item.current');
+  if (current) current.scrollIntoView({ block: 'center' });
 }
 
 /* ================= 结果 ================= */
@@ -3379,8 +3518,9 @@ function subtitleFor(pct, isExam) {
 }
 
 function showResult() {
-  const total = state.quiz.length;
-  const correct = state.correctCount;
+  const counts = getCounts();
+  const total = counts.total;
+  const correct = counts.correct;
   const pct = total ? Math.round((correct / total) * 100) : 0;
 
   $('scorePct').textContent = pct + '%';
@@ -3389,16 +3529,21 @@ function showResult() {
   $('resultSub').textContent = subtitleFor(pct, state.exam);
   $('resultCorrect').textContent = correct;
   $('resultTotal').textContent = total;
-  $('resultWrong').textContent = state.wrongCount;
+  $('resultWrong').textContent = counts.wrong;
+  $('resultUnanswered').textContent = counts.unanswered;
   $('resultTime').textContent = formatDuration(Date.now() - state.startedAt);
 
-  const wrongs = state.sessionAnswers.filter(a => !a.correct);
+  const wrongs = state.quiz
+    .map((q, i) => ({ q, ans: state.answers[i] }))
+    .filter(item => !item.ans || !item.ans.correct);
   const card = $('reviewCard');
   if (wrongs.length) {
     card.hidden = false;
     $('reviewCount').textContent = wrongs.length;
-    $('reviewList').innerHTML = wrongs.map(a => {
-      const q = a.question;
+    $('reviewList').innerHTML = wrongs.map(({ q, ans }) => {
+      const yours = ans
+        ? `你的选择：${LETTERS[ans.chosen]}. ${esc(ans.chosenText)}`
+        : '你的选择：未作答';
       return `<div class="review-item">
         <div class="review-top">
           <span class="tag">Unit ${q.unit} · ${esc(q.unitName)}</span>
@@ -3406,13 +3551,14 @@ function showResult() {
         </div>
         <p class="review-def">${esc(q.definition)}</p>
         <p class="review-answer">正确答案：<b>${esc(answerLabel(q))}</b></p>
-        <p class="review-yours">你的选择：${LETTERS[a.chosen]}. ${esc(a.chosenText)}</p>
+        <p class="review-yours">${yours}</p>
       </div>`;
     }).join('');
   } else {
     card.hidden = true;
     $('reviewList').innerHTML = '';
   }
+  $('reviewNote').hidden = counts.unanswered === 0;
 
   const redo = $('btnRedoWrongResult');
   const n = wrongBook.size;
@@ -3427,7 +3573,7 @@ function showResult() {
 /* ================= 事件绑定 ================= */
 function bindEvents() {
   $('brandHome').addEventListener('click', () => {
-    if (currentScreen === 'quiz' && state.sessionAnswers.length > 0 &&
+    if (currentScreen === 'quiz' && getCounts().answered > 0 &&
         !confirm('退出本轮测验吗？本轮进度不会保存。')) return;
     showSetup();
   });
@@ -3466,7 +3612,13 @@ function bindEvents() {
   });
 
   $('btnQuit').addEventListener('click', quitQuiz);
+  $('btnPrev').addEventListener('click', prevQuestion);
   $('btnNext').addEventListener('click', nextQuestion);
+  $('btnOverview').addEventListener('click', openOverview);
+  $('btnOverviewClose').addEventListener('click', () => closeOverview());
+  $('btnOverviewContinue').addEventListener('click', () => closeOverview());
+  $('btnOverviewFinish').addEventListener('click', finishQuiz);
+  $('overviewBackdrop').addEventListener('click', () => closeOverview());
 
   $('btnRedoWrongResult').addEventListener('click', () => {
     if (wrongBook.size) startQuiz([...wrongBook], { wrongOnly: true });
@@ -3481,16 +3633,33 @@ function bindEvents() {
 
   document.addEventListener('keydown', e => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+    if (!$('overviewModal').hidden) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeOverview();
+      }
+      return;
+    }
     if (currentScreen !== 'quiz') return;
 
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      prevQuestion();
+      return;
+    }
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      nextQuestion();
+      return;
+    }
     if (e.key === 'Enter') {
-      if (!state.answered) return;
       if (e.target instanceof HTMLElement && e.target.closest('button')) return;
       e.preventDefault();
       nextQuestion();
       return;
     }
-    if (state.answered) return;
+    if (state.answers[state.index]) return;
 
     const k = e.key.toLowerCase();
     let idx = -1;

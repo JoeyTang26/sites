@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>医学心理学 · 刷题</title>
+<meta name="description" content="医学心理学 346 题刷题网站：按章节练习、随机考试、自动判分、错题本、题目总览、单选多选判断。" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="page">
+  <header class="site-header">
+    <button type="button" class="brand" id="brandHome" aria-label="回到首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9.4 4.5a2.7 2.7 0 0 0-2.7 2.7c0 .3 0 .6.1.8A2.8 2.8 0 0 0 4.5 10.5c0 1.2.7 2.2 1.7 2.6v.1A2.9 2.9 0 0 0 7 18.5c.8.4 1.7.4 2.4 0V4.5z"/>
+          <path d="M14.6 4.5a2.7 2.7 0 0 1 2.7 2.7c0 .3 0 .6-.1.8a2.8 2.8 0 0 1 2.3 2.5c0 1.2-.7 2.2-1.7 2.6v.1A2.9 2.9 0 0 1 17 18.5c-.8.4-1.7.4-2.4 0V4.5z"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>医学心理学刷题</strong>
+        <span>Medical Psychology</span>
+      </span>
+    </button>
+    <div class="header-note">346 题 · 8 章</div>
+  </header>
+
+  <main>
+    <!-- ============ 首页 ============ -->
+    <section id="screen-setup" class="screen">
+      <div class="hero card">
+        <div class="eyebrow">MEDICAL PSYCHOLOGY QUIZ</div>
+        <h1>346题，按章节刷一刷</h1>
+        <p class="lead">可以按章节练习，也可以随机抽 20 题考试；答完立刻判分，错题自动收进错题本。支持单选题、多选题和判断题。</p>
+        <div class="stat-row">
+          <div class="stat"><strong id="statTotal">346</strong><span>道原题</span></div>
+          <div class="stat"><strong id="statUnits">8</strong><span>个章节</span></div>
+          <div class="stat"><strong id="statMulti">51</strong><span>道多选</span></div>
+        </div>
+      </div>
+
+      <div class="card exam-card">
+        <div class="exam-copy">
+          <div class="exam-eyebrow">RANDOM EXAM</div>
+          <h2>随机考试 · 20 题</h2>
+          <p>从全部 346 道题里随机抽 20 道，不受章节选择影响；答完立刻判分，错题自动进错题本。</p>
+        </div>
+        <button type="button" class="btn btn-light btn-lg" id="btnExam">开始随机考试</button>
+      </div>
+
+      <div class="card setup-card">
+        <div class="section-head">
+          <h2>选择章节</h2>
+          <div class="head-actions">
+            <button type="button" class="link-btn" id="btnSelectAll">全选</button>
+            <button type="button" class="link-btn" id="btnClearAll">清空</button>
+          </div>
+        </div>
+        <div class="unit-grid" id="unitGrid"></div>
+        <p class="hint" id="selectionHint"></p>
+      </div>
+
+      <div class="card setup-card">
+        <div class="section-head"><h2>测验设置</h2></div>
+        <label class="switch-row">
+          <span class="switch-copy"><strong>随机出题顺序</strong><small>每次开始都重新打乱题目</small></span>
+          <input type="checkbox" id="optShuffleQuestions" checked />
+          <span class="switch" aria-hidden="true"></span>
+        </label>
+        <label class="switch-row">
+          <span class="switch-copy"><strong>打乱选项顺序</strong><small>选项也会随机排列，避免记位置</small></span>
+          <input type="checkbox" id="optShuffleOptions" />
+          <span class="switch" aria-hidden="true"></span>
+        </label>
+      </div>
+
+      <div class="card wrongbook" id="wrongBookBar" hidden>
+        <div class="wrongbook-copy">
+          <span class="wrongbook-icon" aria-hidden="true">!</span>
+          <div>
+            <strong>错题本</strong>
+            <p>存有 <b id="wrongCount">0</b> 道错题，随时可以重做。</p>
+          </div>
+        </div>
+        <div class="wrongbook-actions">
+          <button type="button" class="btn btn-ghost" id="btnRedoWrong">重做错题</button>
+          <button type="button" class="link-btn danger" id="btnClearWrong">清空</button>
+        </div>
+      </div>
+
+      <div class="start-bar">
+        <button type="button" class="btn btn-primary btn-lg" id="btnStart">开始测验</button>
+        <p class="hint" id="startHint"></p>
+      </div>
+      <p class="kbd-hint">答题时可按 <kbd>A</kbd>–<kbd>E</kbd> 或 <kbd>1</kbd>–<kbd>5</kbd> 选择，<kbd>←</kbd> <kbd>→</kbd> 翻题，<kbd>Enter</kbd> 下一题；多选题可多选后点“提交答案”。</p>
+    </section>
+
+    <!-- ============ 答题 ============ -->
+    <section id="screen-quiz" class="screen" hidden>
+      <div class="quiz-top">
+        <button type="button" class="link-btn" id="btnQuit">← 退出本轮</button>
+        <div class="quiz-score">
+          <span class="pill pill-ok">正确 <b id="quizCorrect">0</b></span>
+          <span class="pill pill-bad">错误 <b id="quizWrong">0</b></span>
+          <span class="pill pill-unanswered">未答 <b id="quizUnanswered">0</b></span>
+          <span class="pill pill-time pill-unanswered">用时 <b id="quizTime">00:00</b></span>
+        </div>
+      </div>
+      <div class="progress-line">
+        <div class="progress-track"><span id="progressFill"></span></div>
+        <span class="progress-label" id="progressLabel">1 / 1</span>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnOverview" aria-label="打开题目总览">总览</button>
+      </div>
+      <div class="card question-card" id="questionCard">
+        <div class="question-meta">
+          <span class="tag" id="questionTag"></span>
+          <span class="qtype" id="qtype"></span>
+        </div>
+        <p class="definition" id="definition"></p>
+        <div class="options" id="options" role="group" aria-label="选项"></div>
+        <div class="feedback" id="feedback" hidden aria-live="polite">
+          <div class="feedback-head">
+            <span class="feedback-icon" id="feedbackIcon" aria-hidden="true"></span>
+            <strong id="feedbackTitle"></strong>
+          </div>
+          <p class="feedback-answer" id="feedbackAnswer"></p>
+          <p class="feedback-choice" id="feedbackChoice"></p>
+        </div>
+        <div class="question-actions">
+          <button type="button" class="btn btn-ghost" id="btnPrev">← 上一题</button>
+          <button type="button" class="btn btn-primary btn-submit" id="btnSubmit" hidden>提交答案</button>
+          <button type="button" class="btn btn-primary" id="btnNext">下一题 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 结果 ============ -->
+    <section id="screen-result" class="screen" hidden>
+      <div class="card result-hero">
+        <div class="score-ring" id="scoreRing">
+          <div class="score-ring-inner">
+            <strong id="scorePct">0%</strong>
+            <span>正确率</span>
+          </div>
+        </div>
+        <div class="result-copy">
+          <div class="eyebrow">ROUND COMPLETE</div>
+          <h1 id="resultTitle">本轮完成</h1>
+          <p class="lead" id="resultSub"></p>
+          <div class="result-stats">
+            <span>答对 <b id="resultCorrect">0</b> / <b id="resultTotal">0</b></span>
+            <span>错误 <b id="resultWrong">0</b></span>
+            <span>未答 <b id="resultUnanswered">0</b></span>
+            <span>用时 <b id="resultTime">00:00</b></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card review-card" id="reviewCard" hidden>
+        <div class="section-head">
+          <h2>错题与未答回顾 <span class="count-badge" id="reviewCount">0</span></h2>
+        </div>
+        <div class="review-list" id="reviewList"></div>
+        <p class="review-note" id="reviewNote" hidden>未答的题会出现在回顾里，但不会自动加入错题本。</p>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="btnRedoWrongResult">重做错题</button>
+        <button type="button" class="btn btn-ghost" id="btnRetry">再测一次</button>
+        <button type="button" class="btn btn-ghost" id="btnBackSetup">重新选择章节</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="overview-modal" id="overviewModal" hidden>
+    <div class="overview-backdrop" id="overviewBackdrop"></div>
+    <div class="overview-panel" role="dialog" aria-modal="true" aria-labelledby="overviewTitle">
+      <div class="overview-head">
+        <div>
+          <h2 id="overviewTitle">题目总览</h2>
+          <p class="overview-sub" id="overviewSub"></p>
+        </div>
+        <button type="button" class="overview-close" id="btnOverviewClose" aria-label="关闭总览">✕</button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+      <div class="overview-legend" aria-hidden="true">
+        <span><i class="dot dot-correct"></i>答对</span>
+        <span><i class="dot dot-wrong"></i>答错</span>
+        <span><i class="dot dot-unanswered"></i>未答</span>
+        <span><i class="dot dot-current"></i>当前</span>
+      </div>
+      <div class="overview-actions">
+        <button type="button" class="btn btn-ghost" id="btnOverviewContinue">继续答题</button>
+        <button type="button" class="btn btn-primary" id="btnOverviewFinish">查看结果</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <span>题库：医学心理学 分章节题库（四套合并）· 346 题</span>
+    <span>错题本保存在本机浏览器</span>
+  </footer>
+</div>
+
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

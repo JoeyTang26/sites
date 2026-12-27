@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>医学心理学 · 有限时间复习台</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">心</div>
+      <div>
+        <div class="brand-title">医学心理学</div>
+        <div class="brand-sub">2026 大纲 · 佛脚 342→300 · 有限时间复习</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span id="progressPill" class="pill pill-dark">选择 0/300 · 简答 0/17</span>
+      <button class="btn btn-header" id="exportBtn" type="button">导出记录</button>
+      <label class="btn btn-header file-btn">导入<input id="importFile" type="file" accept="application/json"></label>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs" aria-label="主导航">
+  <button class="tab active" data-tab="overview" type="button">总览</button>
+  <button class="tab" data-tab="points" type="button">考点索引 <span class="tab-count">252</span></button>
+  <button class="tab" data-tab="questions" type="button">佛脚题库 <span class="tab-count">300</span></button>
+  <button class="tab" data-tab="short" type="button">简答卡 <span class="tab-count">17</span></button>
+  <button class="tab" data-tab="plan" type="button">8–16h 计划</button>
+  <button class="tab" data-tab="data" type="button">数据与限制</button>
+</nav>
+
+<main class="shell">
+  <section class="tab-panel active" id="tab-overview" aria-label="总览">
+    <div class="hero">
+      <div class="eyebrow">先做最值钱的，而不是平均复习</div>
+      <h1>把 8–16 小时，换成更高的卷面分。</h1>
+      <p class="lead">以 2026 版教学大纲为最高依据，结合 2024–2026 临床回忆、佛脚 342 题与课堂 PPT，给出最小知识点、S–D 重要性、简答卡和动态优先级。</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="startDiagBtn" type="button">开始 30 题摸底</button>
+        <button class="btn" id="goPlanBtn" type="button">看 8–16h 计划</button>
+        <span class="tiny">记录只保存在本机浏览器</span>
+      </div>
+    </div>
+
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="split">
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <div class="eyebrow">本届大纲表</div>
+            <h2>63 单选 + 7 多选 + 1 简答 + 2 论述</h2>
+          </div>
+          <span class="pill pill-ink">100 分</span>
+        </div>
+        <div class="mini-table" id="officialTable"></div>
+        <p class="small">按分数与题量可推：单选/多选各 1 分，简答/论述各 10 分；客观 70、主观 30。简答在应激/心身，2 道论述在评估和干预。</p>
+      </article>
+      <article class="card card-warn">
+        <div class="card-head">
+          <div>
+            <div class="eyebrow">但近三年实际</div>
+            <h2>医患关系反复成为大题</h2>
+          </div>
+          <span class="pill pill-warn">重点冲突</span>
+        </div>
+        <ul class="tick-list">
+          <li>2024/2025/2026 可核实记录中，医患关系 <strong>5 组</strong>。</li>
+          <li>2025 临床实际为 <strong>2 简答 + 1 论述</strong>，与大纲表不一致。</li>
+          <li>2026 临药考 PTSD、抽血晕血行为干预、心理评估 5 方法。</li>
+          <li>2026 中医考应激中介、医患关系、CBT 案例（CTA 待核）。</li>
+        </ul>
+        <p class="small">结论：按大纲表准备 3 道主观题，同时给医患关系留保险。不要只背一种题型配置。</p>
+      </article>
+    </div>
+
+    <div class="split split-3">
+      <article class="card stat-card">
+        <div class="eyebrow">佛脚</div>
+        <div class="big-number">342 → 300</div>
+        <p>至少 42 题重复（38 组）。S 级 13 个 0 覆盖、29 个仅 1 题；必背 18 个中 7 个 0 覆盖。</p>
+      </article>
+      <article class="card stat-card">
+        <div class="eyebrow">重点覆盖</div>
+        <div class="big-number">133 / 163</div>
+        <p>S/A 级有佛脚覆盖，但其中 95 个最多只有 1 题。刷题不能替代简答背诵。</p>
+      </article>
+      <article class="card stat-card">
+        <div class="eyebrow">当前掌握</div>
+        <div class="big-number" id="masteredBig">0 / 252</div>
+        <p id="masterySentence">还没有作答数据。所有知识点都按“尚未检测”处理，不编造薄弱点。</p>
+      </article>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">动态优先级</div>
+        <h2>现在最该先看什么</h2>
+      </div>
+      <button class="btn btn-link" id="goPointsBtn" type="button">看全部考点 →</button>
+    </div>
+    <div class="priority-list" id="overviewPriority"></div>
+
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">考前必须能写</div>
+        <h2>四个大题保险框架</h2>
+      </div>
+    </div>
+    <div class="framework-grid">
+      <button class="framework" data-sa="SA-01" type="button"><span class="f-no">01</span><strong>医患关系</strong><span>概念 · 三模式 · 建立关系</span></button>
+      <button class="framework" data-sa="SA-03" type="button"><span class="f-no">02</span><strong>心身疾病</strong><span>概念 · 诊断 · 心身同治</span></button>
+      <button class="framework" data-sa="SA-02" type="button"><span class="f-no">03</span><strong>PTSD</strong><span>三大核心 · 鉴别</span></button>
+      <button class="framework" data-sa="SA-05" type="button"><span class="f-no">04</span><strong>CBT</strong><span>ABC · Beck · 案例</span></button>
+    </div>
+  </section>
+
+  <section class="tab-panel" id="tab-points" aria-label="考点索引">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">全部 252 个最小知识点</div>
+        <h1>考点索引</h1>
+        <p class="lead-small">每个点保留大纲要求、S–D 重要性、评级依据、近三年记录、佛脚覆盖、简答准备和首轮耗时。个人状态由你的作答动态计算。</p>
+      </div>
+    </div>
+
+    <div class="filterbar card">
+      <div class="field field-wide"><label for="pSearch">搜索</label><input id="pSearch" type="search" placeholder="编号 / 名称 / 依据 / 关键词"></div>
+      <div class="field"><label for="pChapter">章</label><select id="pChapter"><option value="all">全部</option><option value="1">1 绪论</option><option value="2">2 心理学基础</option><option value="3">3 心理发展与健康</option><option value="4">4 理论流派</option><option value="5">5 心理评估</option><option value="6">6 心理应激</option><option value="7">7 心身疾病</option><option value="8">8 病人与医患</option><option value="9">9 干预总论</option><option value="10">10 干预各论</option></select></div>
+      <div class="field"><label for="pImp">重要性</label><select id="pImp"><option value="all">全部</option><option value="S">S</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select></div>
+      <div class="field"><label for="pQa">简答准备</label><select id="pQa"><option value="all">全部</option><option value="必背">必背</option><option value="建议">建议</option><option value="否">否</option></select></div>
+      <div class="field"><label for="pMastery">掌握状态</label><select id="pMastery"><option value="all">全部</option><option value="尚未检测">尚未检测</option><option value="熟练掌握">熟练掌握</option><option value="掌握不牢">掌握不牢</option><option value="蒙对">蒙对</option><option value="答错">答错</option></select></div>
+      <div class="field check"><label><input id="pCore" type="checkbox"> 只看核心 55</label><label><input id="pUncovered" type="checkbox"> 只看 S/A 0 覆盖</label></div>
+      <div class="field field-actions"><button class="btn btn-ghost" id="pReset" type="button">重置筛选</button></div>
+    </div>
+    <div class="result-line"><span id="pCount"></span><span class="tiny">点击卡片看依据和关联题</span></div>
+    <div class="point-grid" id="pointGrid"></div>
+    <div class="load-wrap"><button class="btn" id="pMore" type="button">加载更多</button></div>
+  </section>
+
+  <section class="tab-panel" id="tab-questions" aria-label="佛脚题库">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">342 原题 → 300 去重</div>
+        <h1>佛脚题库</h1>
+        <p class="lead-small">建议先做去重后的题；重复题默认隐藏，不重复计分。点击“答对/蒙对/答错”会更新对应知识点状态；答错和蒙对会优先进入动态清单。</p>
+      </div>
+    </div>
+
+    <div class="diag-banner hidden" id="diagBanner">
+      <div>
+        <strong>摸底模式</strong>
+        <span id="diagProgress">0 / 30</span>
+        <span class="tiny">先做题，再点“显示答案”核对；不要根据题目标注的主考点猜。</span>
+      </div>
+      <button class="btn btn-small" id="diagExit" type="button">退出摸底</button>
+    </div>
+
+    <div class="filterbar card" id="qFilters">
+      <div class="field field-wide"><label for="qSearch">搜索</label><input id="qSearch" type="search" placeholder="题干 / 选项 / UID（例如 2-12）"></div>
+      <div class="field"><label for="qChapter">章</label><select id="qChapter"><option value="all">全部</option><option value="1">1 绪论</option><option value="2">2 心理学基础</option><option value="3">3 心理发展与健康</option><option value="5">5 心理评估</option><option value="6">6 心理应激</option><option value="7">7 心身疾病</option><option value="8">8 病人与医患</option><option value="4、9、10">4/9/10 理论·干预</option></select></div>
+      <div class="field"><label for="qImp">主考点重要性</label><select id="qImp"><option value="all">全部</option><option value="S">S</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select></div>
+      <div class="field"><label for="qStatus">我的状态</label><select id="qStatus"><option value="all">全部</option><option value="unattempted">未做</option><option value="wrong">答错</option><option value="guessed">蒙对</option><option value="correct">答对</option></select></div>
+      <div class="field check"><label><input id="qHideDup" type="checkbox" checked> 隐藏重复题</label><label><input id="qPureSA" type="checkbox"> 只看 S/A 主考点</label></div>
+      <div class="field field-actions"><button class="btn btn-ghost" id="qReset" type="button">重置筛选</button></div>
+    </div>
+    <div class="result-line"><span id="qCount"></span><span class="tiny">原题号原答案保留；重复题不计分</span></div>
+    <div class="question-list" id="questionList"></div>
+    <div class="load-wrap"><button class="btn" id="qMore" type="button">加载更多</button></div>
+  </section>
+
+  <section class="tab-panel" id="tab-short" aria-label="简答卡">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">必须独立回忆</div>
+        <h1>简答 / 论述卡</h1>
+        <p class="lead-small">先遮住答案，限时写关键词或提纲，再点“显示参考答案”自评。选择题的正确率不能代替这里的“熟练/卡壳/不会”。</p>
+      </div>
+    </div>
+    <div class="filterbar card simple">
+      <div class="field"><label for="saTier">只看</label><select id="saTier"><option value="all">全部</option><option value="必背">必背</option><option value="建议">建议</option><option value="untested">未检测</option></select></div>
+    </div>
+    <div class="result-line"><span id="saCount"></span><span class="tiny">17 张卡；先写，再看</span></div>
+    <div class="sa-list" id="saList"></div>
+  </section>
+
+  <section class="tab-panel" id="tab-plan" aria-label="复习计划">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">不是平均复习</div>
+        <h1>8 / 12 / 16 小时计划</h1>
+        <p class="lead-small">核心 55 首轮约 8.5 小时，252 个点首轮约 30.6 小时。8h 只能做删减版；12h 更稳；16h 覆盖核心 55 并做更多 A 级。下面同时给出静态任务和按你当前掌握状态重排的“先做”。</p>
+      </div>
+    </div>
+    <div class="plan-switch" id="planSwitch">
+      <button class="btn btn-plan active" data-plan="8" type="button">8h</button>
+      <button class="btn btn-plan" data-plan="12" type="button">12h</button>
+      <button class="btn btn-plan" data-plan="16" type="button">16h</button>
+      <span class="tiny" id="planTotal"></span>
+    </div>
+    <div class="split plan-top">
+      <div class="card">
+        <div class="eyebrow">先做这些</div>
+        <h2>大题优先</h2>
+        <ol class="plan-steps">
+          <li>先写 4 个框架：医患关系、心身疾病、PTSD、CBT。</li>
+          <li>再补官方表：评估论述 + 行为怕狗。</li>
+          <li>最后才扫选择题高频与计算。</li>
+        </ol>
+      </div>
+      <div class="card card-warn">
+        <div class="eyebrow">时间风险</div>
+        <h2>8h 冲 85+ 偏紧</h2>
+        <p class="small">8h 能保核心大题和最高收益选择题，但无法完成核心 55 的全部首轮。若你基础一般，优先争取 12–16h，或把目标调整为“保 80、冲 85”。</p>
+      </div>
+    </div>
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">动态清单</div>
+        <h2>基于当前掌握状态的前 12 个</h2>
+      </div>
+    </div>
+    <div class="priority-list" id="planPriority"></div>
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">静态任务</div>
+        <h2>按剩余时间执行</h2>
+      </div>
+    </div>
+    <div class="task-list" id="taskList"></div>
+  </section>
+
+  <section class="tab-panel" id="tab-data" aria-label="数据与限制">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">透明优先</div>
+        <h1>数据与限制</h1>
+        <p class="lead-small">这是为了让“不确定”可见，而不是把不确定伪装成确定。所有“频率”都是回忆记录的下限，不是官方全量。</p>
+      </div>
+    </div>
+
+    <div class="split">
+      <article class="card">
+        <h2>操作</h2>
+        <div class="button-row">
+          <button class="btn" id="exportBtn2" type="button">导出我的记录</button>
+          <label class="btn file-btn">导入记录<input id="importFile2" type="file" accept="application/json"></label>
+          <button class="btn btn-danger" id="resetBtn" type="button">清空我的记录</button>
+        </div>
+        <p class="small">记录保存在本机浏览器；换浏览器/换设备请先导出 JSON。清空只影响本地记录，不改变题库。</p>
+        <div class="rule-box">
+          <strong>回传格式</strong>
+          <code>佛脚 2-3 错；佛脚 5-39 蒙对；简答 SA-01 不会</code>
+          <span class="tiny">也可以直接点击题目/简答卡标记。</span>
+        </div>
+      </article>
+      <article class="card card-warn">
+        <h2>重要冲突</h2>
+        <p class="small">大纲表：1 简答 + 2 论述，病人章 4 个单选；近三年：医患关系反复做大题，2025 实际 2 简答 + 1 论述。以大纲为最高依据，同时按医患关系留保险。</p>
+        <p class="small">“病人最重要需求”也有资料冲突：2022 重点称安全最重要；PPT/佛脚 8-16 把恢复生理心理正常列首位。考试时按题干选项，两者都记。</p>
+      </article>
+    </div>
+
+    <div class="split">
+      <article class="card">
+        <h2>交叉去重</h2>
+        <p class="small">2013–14 A卷正文可读的 79 题，全部能在佛脚中找到题干完全相同的题；因此 A 卷与佛脚不是两套独立练习题，不能重复刷，也不能把题量相加。</p>
+        <p class="small">佛脚内部至少 42 题重复（38 组），去重后 300 题。202303 作业纸是开放性作业题，不计入真题频次。</p>
+      </article>
+      <article class="card">
+        <h2>边界</h2>
+        <p class="small">题库出现次数 ≠ 考试频率；普通练习题没有计入“近三年记录”。回忆版可能有缺题、记错、跨场次合并；所有频率均标为“可核实记录数（下限）”。</p>
+        <p class="small">我不是官方答案库；题目质量备注、答案争议和选项排印错误均在 Excel 及题目卡中标注。</p>
+      </article>
+    </div>
+
+    <div class="section-head"><div><div class="eyebrow">快速回传</div><h2>粘贴错题 / 蒙对 / 简答自评</h2></div></div>
+    <article class="card" id="batchCard">
+      <p class="small">一行一条，状态写在最后；支持 <code>错</code>、<code>蒙对</code>、<code>答对</code>、<code>不会</code>、<code>卡壳</code>、<code>熟练</code>。佛脚题号可写 <code>2-3</code>、<code>佛脚-2-3</code>、<code>4/9/10-35</code>；简答写 <code>SA-01</code>。</p>
+      <textarea id="batchInput" class="batch-input" rows="5" placeholder="佛脚 2-3 错；佛脚 5-39 蒙对；简答 SA-01 不会；简答 SA-05 卡壳"></textarea>
+      <div class="button-row"><button class="btn btn-primary" id="batchApply" type="button">应用到我的状态</button><button class="btn" id="batchClear" type="button">清空输入</button></div>
+      <div class="result-line" id="batchResult"></div>
+    </article>
+
+    <div class="section-head"><div><div class="eyebrow">缺口</div><h2>必须标注的资料缺口</h2></div></div>
+    <div class="gap-list" id="gapList"></div>
+
+    <div class="section-head"><div><div class="eyebrow">来源</div><h2>我用了哪些材料</h2></div></div>
+    <div class="source-list" id="sourceList"></div>
+
+    <div class="section-head"><div><div class="eyebrow">做题记录</div><h2>当前自评摘要</h2></div></div>
+    <div class="card" id="dataSummary"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="shell">
+    <p>个人考前复习工具。题目与资料来自你提供的课程文件；题库可能受版权保护，公开传播前请确认授权。</p>
+    <p class="tiny">生成日期 2026-12-27 · 数据与逻辑见同目录 data.js / 主报告 / Excel。</p>
+  </div>
+</footer>
+
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <div class="eyebrow" id="modalEyebrow"></div>
+        <h2 id="modalTitle"></h2>
+      </div>
+      <button class="icon-btn" id="modalClose" type="button" aria-label="关闭">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast" role="status"></div>
+<script src="./data.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

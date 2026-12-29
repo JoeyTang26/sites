@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f0e7">
+  <title>四科 · 刷题与经验知识</title>
+  <meta name="description" content="生理、生化、局解、遗传：历年真题与蓝医棱镜刷题，经验知识按四科整理。">
+  <link rel="stylesheet" href="assets/quiz.css">
+  <link rel="stylesheet" href="assets/knowledge.css">
+  <link rel="stylesheet" href="assets/unified.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" id="brand-mark">四</span>
+        <div>
+          <strong>四科</strong>
+          <small>刷题 · 经验知识</small>
+        </div>
+      </div>
+      <div class="header-count" id="header-count">1,528 题</div>
+    </div>
+  </header>
+
+  <main class="unified-shell">
+    <nav class="mode-tabs" id="mode-tabs" aria-label="模式"></nav>
+    <nav class="subject-tabs" id="subject-tabs" aria-label="学科"></nav>
+
+    <section id="quiz-view">
+      <section class="quiz-controls" aria-label="筛选">
+        <label class="control">
+          <span>题库</span>
+          <select id="source-select">
+            <option value="all">全部题目</option>
+            <option value="first">历年真题</option>
+            <option value="blue">蓝医棱镜</option>
+          </select>
+        </label>
+        <label class="control">
+          <span>章节</span>
+          <select id="chapter-select"></select>
+        </label>
+        <label class="control">
+          <span>题型</span>
+          <select id="type-select">
+            <option value="all">全部题型</option>
+            <option value="choice">选择题</option>
+            <option value="term">名词解释</option>
+            <option value="fill">填空题</option>
+            <option value="short">简答 / 论述</option>
+            <option value="match">B 型题</option>
+          </select>
+        </label>
+        <div class="control-actions">
+          <button class="soft-btn" type="button" id="shuffle-btn">随机</button>
+          <button class="soft-btn" type="button" id="reset-btn">重置</button>
+        </div>
+      </section>
+
+      <section class="quiz-stats" aria-live="polite">
+        <span id="progress"></span>
+        <span id="score"></span>
+      </section>
+
+      <article class="question-card" id="question-card"></article>
+
+      <nav class="quiz-nav" aria-label="题目切换">
+        <button class="nav-btn" type="button" id="prev-btn">← 上一题</button>
+        <button class="nav-btn primary" type="button" id="next-btn">下一题 →</button>
+      </nav>
+    </section>
+
+    <section id="knowledge-view" hidden>
+      <section id="subject-hero"></section>
+      <nav class="section-nav" id="section-nav" aria-label="本页目录"></nav>
+      <section id="subject-content"></section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    仅作个人学习 · 题目来自历年真题与蓝医棱镜 · 内容来自公开推文与投稿经验 · 原文版权归原作者
+  </footer>
+
+  <script src="assets/quiz-data.js"></script>
+  <script src="assets/knowledge-data.js"></script>
+  <script src="assets/unified-app.js"></script>
+</body>
+</html>

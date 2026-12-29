@@ -1,0 +1,44 @@
+.unified-shell {
+  width: min(980px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 22px 0 42px;
+}
+
+.mode-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 12px;
+}
+.mode-tab {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: flex-start;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 12px 15px;
+  background: color-mix(in srgb, var(--paper) 55%, transparent);
+  color: var(--ink-soft);
+  cursor: pointer;
+  text-align: left;
+  transition: .18s ease;
+}
+.mode-tab strong { font-family: var(--serif); font-size: .94rem; font-weight: 600; }
+.mode-tab small { color: var(--muted); font-family: var(--mono); font-size: .56rem; letter-spacing: .03em; }
+.mode-tab:hover { border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); background: var(--paper); }
+.mode-tab.is-active { border-color: var(--accent); background: var(--accent); color: white; }
+.mode-tab.is-active small { color: color-mix(in srgb, white 72%, transparent); }
+
+.unified-shell > .subject-tabs { margin-top: 0; }
+#quiz-view { display: block; }
+#knowledge-view[hidden], #quiz-view[hidden] { display: none; }
+#knowledge-view #subject-hero { padding-top: 26px; }
+
+@media (max-width: 640px) {
+  .unified-shell { padding-top: 16px; }
+  .mode-tabs { gap: 6px; }
+  .mode-tab { padding: 12px 11px; }
+  .mode-tab strong { font-size: .82rem; }
+  .mode-tab small { font-size: .5rem; }
+}

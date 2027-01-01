@@ -59,6 +59,11 @@
       "folder": "pathology-terms-20270101-20270101",
       "name": "病理名解",
       "date": "20270101"
+    },
+    {
+      "folder": "pathology-terms-20270101",
+      "name": "病理名解",
+      "date": "20270101"
     }
   ]
 }

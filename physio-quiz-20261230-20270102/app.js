@@ -46,6 +46,7 @@
   let textSaveTimer = null;
   let toastTimer = null;
   let noteSearch = '';
+  let mobileNoteOpen = false;
 
   function loadStore() {
     const base = { progress: {}, notes: {}, bookmarks: {}, ui: null };
@@ -381,9 +382,11 @@
     }
     const rec = recOf(q.id);
     const marked = isBookmarked(q.id);
+    const noted = hasNote(q.id);
     let html = `<div class="q-meta">
       <span class="type-pill">${esc(q.typeLabel)}</span>
       <span class="q-number">第 ${q.num} 题</span>
+      <button class="note-toggle-btn ${noted ? 'has-note' : ''}" type="button" data-action="toggle-note" aria-expanded="${mobileNoteOpen}">${mobileNoteOpen ? '收起批注' : '批注'}</button>
       <button class="star-btn ${marked ? 'is-on' : ''}" type="button" data-action="bookmark" aria-pressed="${marked}">${marked ? '★ 已标记' : '☆ 标记'}</button>
     </div>`;
     html += `<h2 class="q-stem">${esc(q.stem)}</h2>`;
@@ -401,7 +404,7 @@
     const note = a.note ? `<div class="analysis-note ${a.kind === 'amb' ? 'is-ambiguous' : ''}">${esc(a.note)}</div>` : '';
     const text = (a.text || []).map(t => `<p>${esc(t)}</p>`).join('');
     const quotes = (a.quotes || []).map(t => `<p>${esc(t)}</p>`).join('');
-    return `<details class="analysis-box" open>
+    return `<details class="analysis-box">
       <summary><span class="analysis-title">解析</span><span class="analysis-tag">解析版</span></summary>
       ${note}
       <div class="analysis-text">${text}</div>
@@ -475,6 +478,7 @@
 
   function renderNotePanel() {
     const panel = document.getElementById('notePanel');
+    panel.classList.toggle('is-mobile-open', mobileNoteOpen);
     const q = currentQ();
     if (!q) {
       panel.innerHTML = `<div class="empty-state" style="padding:30px 8px"><div class="empty-mark">✎</div><h3>写批注</h3><p>选择题目后，可在这里记录理解、易错点或记忆方法。</p></div>`;
@@ -626,6 +630,7 @@
   }
 
   function goPrev() {
+    mobileNoteOpen = false;
     const idx = sessionIds.indexOf(ui.qid);
     if (idx > 0) {
       ui.qid = sessionIds[idx - 1];
@@ -636,6 +641,7 @@
   }
 
   function goNext() {
+    mobileNoteOpen = false;
     const idx = sessionIds.indexOf(ui.qid);
     if (idx >= 0 && idx < sessionIds.length - 1) {
       ui.qid = sessionIds[idx + 1];
@@ -656,6 +662,7 @@
   }
 
   function jumpToQuestion(qid) {
+    mobileNoteOpen = false;
     const q = Q_BY_ID.get(qid);
     if (!q) return;
     ui.view = 'practice';
@@ -672,6 +679,7 @@
   }
 
   function selectPart(partId) {
+    mobileNoteOpen = false;
     if (!PART_MAP.has(partId)) return;
     const part = PART_MAP.get(partId);
     ui.partId = partId;
@@ -683,6 +691,7 @@
   }
 
   function selectChapter(key) {
+    mobileNoteOpen = false;
     const part = currentPart();
     if (!part || !part.chapters.some(c => c.key === key)) return;
     ui.chapterKey = key;
@@ -931,6 +940,7 @@
   }
 
   function goRandom() {
+    mobileNoteOpen = false;
     if (!sessionIds.length) return;
     if (sessionIds.length === 1) return;
     let idx = sessionIds.indexOf(ui.qid);
@@ -954,6 +964,13 @@
     if (actionEl) {
       const action = actionEl.dataset.action;
       if (action === 'bookmark') { toggleBookmark(); return; }
+      if (action === 'toggle-note') {
+        mobileNoteOpen = !mobileNoteOpen;
+        renderQuestion();
+        renderNotePanel();
+        if (mobileNoteOpen) document.getElementById('notePanel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
       if (action === 'submit') { submitChoice(); return; }
       if (action === 'reset') { resetQuestion(); return; }
       if (action === 'reveal') { revealText(); return; }

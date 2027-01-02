@@ -641,3 +641,99 @@ button:disabled { cursor: not-allowed; }
   .analysis-note { margin: 10px 12px 0; }
   .analysis-quote { margin: 10px 12px 12px; font-size: 12.5px; }
 }
+
+
+/* compact layout */
+.header-inner { padding: 9px 26px; gap: 20px; }
+.brand { gap: 9px; }
+.brand-mark { width: 34px; height: 34px; border-radius: 10px; font-size: 20px; }
+.brand-text strong { font-size: 17px; }
+.nav-btn { padding: 7px 11px; font-size: 13.5px; }
+.global-stat { width: 156px; }
+.app { padding: 16px 26px 24px; }
+.view:not(.hidden) { gap: 20px; }
+.sidebar { top: 70px; max-height: calc(100vh - 88px); }
+.side-block { margin-bottom: 16px; }
+.part-tab { padding: 8px 10px; margin-bottom: 4px; }
+.chapter-list { gap: 2px; }
+.chapter-btn { padding: 6px 9px 5px; }
+.side-summary { margin: 10px 7px 0; }
+.mobile-picker { margin-bottom: 8px; }
+.chapter-bar { margin: 0 0 10px; gap: 10px; }
+.breadcrumb { margin-bottom: 2px; }
+.chapter-name { font-size: 21px; }
+.chapter-tools { gap: 7px; }
+.filter-select { padding: 6px 28px 6px 9px; }
+.chapter-progress-wrap { margin-bottom: 10px; }
+.question-card { padding: 17px 22px 15px; border-radius: 16px; }
+.q-meta { min-height: 25px; margin-bottom: 2px; }
+.q-stem { font-size: 19px; line-height: 1.55; margin: 4px 0 10px; }
+.q-note { margin: -3px 0 9px; }
+.options { gap: 6px; }
+.option { padding: 7px 10px; gap: 9px; border-radius: 9px; }
+.option .letter { width: 24px; height: 24px; flex-basis: 24px; font-size: 12px; }
+.q-feedback { margin-top: 10px; padding: 8px 10px; }
+.q-hint { margin: 7px 0 0; font-size: 11.5px; }
+.q-actions { margin-top: 9px; }
+.q-nav { margin-top: 11px; padding-top: 9px; }
+.note-panel { top: 70px; padding: 13px; }
+.note-input { min-height: 130px; }
+.note-tip { margin-top: 9px; padding-top: 8px; }
+.analysis-box { margin-top: 9px; }
+.analysis-box > summary { padding: 8px 11px; }
+.analysis-text { padding: 3px 11px 0; }
+.analysis-note { margin: 9px 11px 0; }
+.analysis-quote { margin: 9px 11px 11px; }
+.site-footer { padding: 12px 26px 22px; }
+
+.note-toggle-btn { display: none; border: 1px solid var(--line); background: var(--paper); border-radius: 8px; padding: 3px 8px; color: var(--muted); font-size: 11.5px; cursor: pointer; }
+.note-toggle-btn:hover { background: var(--paper-2); color: var(--ink); }
+.note-toggle-btn.has-note { color: var(--accent-strong); border-color: #a6c2b2; background: var(--accent-faint); }
+
+@media (max-width: 960px) {
+  .note-panel { display: none; }
+  .note-panel.is-mobile-open { display: block; }
+  .note-toggle-btn { display: inline-flex; align-items: center; }
+}
+@media (max-width: 700px) {
+  .header-inner { padding: 8px 13px; row-gap: 5px; gap: 8px; }
+  .brand-mark { width: 31px; height: 31px; font-size: 19px; }
+  .brand-text strong { font-size: 15.5px; }
+  .nav-btn { padding: 6px 8px; font-size: 12.5px; }
+  .global-stat { width: 104px; font-size: 11px; }
+  .mini-progress { margin-top: 3px; height: 3px; }
+  .app { padding: 10px 12px 20px; }
+  .mobile-picker { gap: 6px; margin-bottom: 6px; }
+  .mobile-picker select { padding: 7px 8px; font-size: 13px; }
+  .chapter-bar { flex-direction: column; gap: 6px; margin-bottom: 7px; align-items: stretch; }
+  .chapter-now { display: none; }
+  .chapter-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; justify-content: stretch; }
+  .filter-wrap { width: 100%; }
+  .filter-wrap label { display: none; }
+  .filter-select { width: 100%; padding: 6px 22px 6px 8px; font-size: 12.5px; }
+  .question-count { grid-column: 1 / -1; text-align: left; font-size: 11.5px; }
+  .chapter-progress-wrap { margin-bottom: 7px; }
+  .question-card { padding: 13px 11px 12px; border-radius: 14px; }
+  .q-meta { min-height: 24px; gap: 7px; }
+  .type-pill { padding: 2px 7px; font-size: 11px; }
+  .star-btn { padding: 3px 8px; font-size: 11.5px; }
+  .q-stem { font-size: 16.5px; line-height: 1.5; margin: 3px 0 8px; }
+  .options { gap: 5px; }
+  .option { padding: 7px 9px; gap: 8px; }
+  .option .letter { width: 23px; height: 23px; flex-basis: 23px; }
+  .q-feedback { margin-top: 8px; padding: 7px 9px; font-size: 12.5px; }
+  .feedback-main strong { font-size: 13px; }
+  .q-hint { font-size: 10.8px; margin: 6px 0 0; }
+  .q-actions { margin-top: 8px; gap: 7px; }
+  .q-nav { margin-top: 9px; padding-top: 8px; }
+  .q-nav-mid { font-size: 11px; }
+  .btn { padding: 7px 11px; font-size: 12.5px; }
+  .analysis-box { margin-top: 8px; }
+  .analysis-box > summary { padding: 8px 10px; }
+  .analysis-text { padding: 3px 10px 0; font-size: 13px; }
+  .analysis-note { margin: 8px 10px 0; padding: 7px 8px; font-size: 12px; }
+  .analysis-quote { margin: 8px 10px 10px; padding: 8px 9px; font-size: 12px; }
+  .note-panel { padding: 12px; margin-top: 10px; }
+  .note-input { min-height: 125px; }
+  .site-footer { padding: 12px 14px 20px; }
+}

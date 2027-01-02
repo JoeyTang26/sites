@@ -436,7 +436,7 @@
       html += analysisHtml(q);
       html += `<div class="q-actions"><button class="btn" type="button" data-action="reset">重做本题</button></div>`;
     } else {
-      html += `<p class="q-hint">${q.selection === 'multiple' ? '多选题：可选择多个选项，再提交答案。' : '单选题：请选择一个选项。'}</p>`;
+      html += `<p class="q-hint">${q.selection === 'multiple' ? '多选题：可选择多个选项，再提交答案。' : '单选题：请选择一个选项。'}　快捷键：1-5 对应 A-E，Enter 提交。</p>`;
       html += `<div class="q-actions">
         <button class="btn btn-primary" type="button" data-action="submit" ${draft.length ? '' : 'disabled'}>提交答案</button>
       </div>`;
@@ -1019,8 +1019,10 @@
     if (e.key === 'ArrowRight') { e.preventDefault(); goNext(); return; }
     if (q.mode === 'choice' && !(recOf(q.id) && recOf(q.id).submitted)) {
       const k = e.key.toUpperCase();
-      if (['A', 'B', 'C', 'D', 'E'].includes(k) && q.options.some(o => o.key === k)) {
-        e.preventDefault(); handleOption(k); return;
+      const digit = ['1', '2', '3', '4', '5'].includes(e.key) ? e.key : '';
+      const letter = digit ? 'ABCDE'[Number(digit) - 1] : (['A', 'B', 'C', 'D', 'E'].includes(k) ? k : '');
+      if (letter && q.options.some(o => o.key === letter)) {
+        e.preventDefault(); handleOption(letter); return;
       }
       if (e.key === 'Enter' && !(t && t.closest && t.closest('button'))) {
         e.preventDefault(); submitChoice(); return;

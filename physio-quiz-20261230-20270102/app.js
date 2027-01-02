@@ -395,6 +395,20 @@
     card.innerHTML = html;
   }
 
+  function analysisHtml(q) {
+    const a = q && q.analysis;
+    if (!a) return '';
+    const note = a.note ? `<div class="analysis-note ${a.kind === 'amb' ? 'is-ambiguous' : ''}">${esc(a.note)}</div>` : '';
+    const text = (a.text || []).map(t => `<p>${esc(t)}</p>`).join('');
+    const quotes = (a.quotes || []).map(t => `<p>${esc(t)}</p>`).join('');
+    return `<details class="analysis-box" open>
+      <summary><span class="analysis-title">解析</span><span class="analysis-tag">解析版</span></summary>
+      ${note}
+      <div class="analysis-text">${text}</div>
+      ${quotes ? `<div class="analysis-quote"><div class="analysis-quote-label">教材原话</div>${quotes}</div>` : ''}
+    </details>`;
+  }
+
   function choiceHtml(q, rec) {
     const submitted = !!(rec && rec.submitted);
     const draft = rec && Array.isArray(rec.draft) ? rec.draft : [];
@@ -419,6 +433,7 @@
         <div class="feedback-main"><strong>${ok ? '回答正确' : '回答错误'}</strong>
         <span class="feedback-sub">正确答案：<span class="answer-letters">${esc(letterText(q.answer))}</span></span></div>
       </div>`;
+      html += analysisHtml(q);
       html += `<div class="q-actions"><button class="btn" type="button" data-action="reset">重做本题</button></div>`;
     } else {
       html += `<p class="q-hint">${q.selection === 'multiple' ? '多选题：可选择多个选项，再提交答案。' : '单选题：请选择一个选项。'}</p>`;

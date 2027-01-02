@@ -571,3 +571,73 @@ button:disabled { cursor: not-allowed; }
   .global-stat { width: 108px; }
   .footer-dot { display: none; }
 }
+
+.analysis-box {
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  overflow: hidden;
+}
+.analysis-box > summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--line);
+  user-select: none;
+}
+.analysis-box > summary::-webkit-details-marker { display: none; }
+.analysis-box > summary::after {
+  content: "收起";
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+.analysis-box:not([open]) > summary::after { content: "展开"; }
+.analysis-title { color: var(--accent-strong); font-weight: 600; font-size: 14px; }
+.analysis-tag {
+  border: 1px solid #b9cfc0;
+  border-radius: 999px;
+  padding: 1px 7px;
+  color: var(--accent-strong);
+  background: var(--accent-faint);
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+.analysis-note {
+  margin: 12px 14px 0;
+  padding: 9px 11px;
+  border: 1px solid #ead8bd;
+  border-left: 3px solid var(--amber);
+  border-radius: 0 8px 8px 0;
+  background: #fbf4e8;
+  color: #7d521e;
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+.analysis-note.is-ambiguous { background: #fbf1e7; }
+.analysis-text { padding: 4px 14px 0; color: #343a35; font-size: 13.5px; line-height: 1.8; }
+.analysis-text p { margin: 8px 0 0; }
+.analysis-quote {
+  margin: 12px 14px 14px;
+  padding: 9px 12px;
+  border-left: 3px solid #a8c2b3;
+  border-radius: 0 8px 8px 0;
+  background: var(--accent-faint);
+  color: #4e5c54;
+  font-family: var(--serif);
+  font-size: 12.8px;
+  line-height: 1.75;
+}
+.analysis-quote-label { color: var(--accent-strong); font-family: var(--sans); font-size: 11px; letter-spacing: .06em; margin-bottom: 2px; }
+.analysis-quote p { margin: 3px 0 0; overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  .analysis-box > summary { padding: 10px 12px; }
+  .analysis-text { padding: 4px 12px 0; font-size: 13px; }
+  .analysis-note { margin: 10px 12px 0; }
+  .analysis-quote { margin: 10px 12px 12px; font-size: 12.5px; }
+}

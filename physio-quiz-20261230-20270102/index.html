@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="生理学题库刷题网站：8.5题库、1000题、龙北国第一版，分篇分章节练习、错题标记与个人批注。">
+  <title>生理学题库 · 刷题</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23315f4f'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='36' fill='%23fffdf8' font-family='serif'%3E生%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css?v=20270102a">
+  <script src="data.js?v=20270102a"></script>
+  <script src="app.js?v=20270102a" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="brand" id="brandLink" type="button" aria-label="回到刷题">
+        <span class="brand-mark">生</span>
+        <span class="brand-text">
+          <strong>生理学题库</strong>
+          <small>8.5 · 1000 · 龙北国</small>
+        </span>
+      </button>
+      <nav class="top-nav" aria-label="页面切换">
+        <button class="nav-btn" data-view="practice">刷题</button>
+        <button class="nav-btn" data-view="notes">我的笔记 <span class="nav-count" id="navNoteCount">0</span></button>
+        <button class="nav-btn export-nav-btn" id="exportCsvBtn" type="button" title="导出CSV做题记录，不会清除本机记录">导出做题记录</button>
+      </nav>
+      <div class="global-stat">
+        <div class="stat-line">已做 <b id="headerAnswered">0</b> / <span id="headerTotal">3698</span></div>
+        <div class="mini-progress"><span id="headerBar"></span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="app">
+    <section id="practiceView" class="view">
+      <aside class="sidebar" id="sidebar" aria-label="题库与章节导航"></aside>
+      <div class="practice-main">
+        <div class="mobile-picker" id="mobilePicker"></div>
+        <div class="chapter-bar" id="chapterBar"></div>
+        <div class="workspace">
+          <article class="question-card" id="questionCard" aria-live="polite"></article>
+          <aside class="note-panel" id="notePanel"></aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="notesView" class="view hidden">
+      <div class="notes-shell">
+        <div class="notes-head">
+          <div>
+            <div class="eyebrow">PERSONAL NOTES</div>
+            <h2>我的笔记</h2>
+            <p class="notes-intro">批注和做题记录自动保存在当前浏览器；换设备或清理浏览器数据前，请先导出备份。</p>
+          </div>
+          <div class="notes-actions">
+            <button class="btn btn-ghost" id="exportBtn" type="button" title="导出JSON备份，可用于导入恢复">导出备份</button>
+            <button class="btn btn-ghost" id="importBtn" type="button">导入记录</button>
+            <button class="btn btn-danger-ghost" id="clearAllBtn" type="button">清空全部</button>
+          </div>
+        </div>
+        <div class="notes-toolbar">
+          <label class="search-box">
+            <span class="search-label">搜索</span>
+            <input id="noteSearch" type="search" placeholder="搜索题目或批注内容…" autocomplete="off">
+          </label>
+          <span class="notes-count" id="notesCount"></span>
+        </div>
+        <div id="notesList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>记录仅保存在本机浏览器</span>
+    <span class="footer-dot">·</span>
+    <span>支持导出 / 导入备份</span>
+    <span class="footer-dot">·</span>
+    <span id="footerCount">共 3698 题</span>
+  </footer>
+
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
